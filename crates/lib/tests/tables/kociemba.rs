@@ -15,7 +15,7 @@ const RIM: [Piece3x3; 4] = [
 
 /// The step of `Kociemba` called `name`.
 #[expect(clippy::panic, reason = "a test helper: a missing step fails the test")]
-fn phase<'a>(technique: &'a Technique<Cube3x3>, name: &str) -> &'a dyn Step<Cube3x3> {
+fn phase<'a>(technique: &'a Technique<Cube3x3>, name: &str) -> &'a DynStep<Cube3x3> {
     technique
         .steps()
         .find(|step| step.name() == name)

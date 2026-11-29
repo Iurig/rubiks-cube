@@ -1,8 +1,8 @@
 use std::sync::{Arc, LazyLock};
 
 use crate::{
-    AlgSet, Algorithm, ByIdentity, ByMembership, Cube3x3, Edge, Indexed, Mask, Method,
-    Orientation3x3, Piece3x3, PieceSet, Puzzle, Step,
+    AlgSet, Algorithm, ByIdentity, ByMembership, Cube3x3, DynStep, Edge, Indexed, Mask, Method,
+    Orientation3x3, Piece3x3, PieceSet, Puzzle,
     methods::{
         Technique,
         step::combine_pruned::{PruneTable, PrunedCombine, PrunedGoal},
@@ -167,7 +167,7 @@ pub struct Kociemba;
 impl Method<Cube3x3> for Kociemba {
     fn to_technique(&self) -> Technique<Cube3x3> {
         Technique::new([
-            Arc::new(phase_1()) as Arc<dyn Step<Cube3x3>>,
+            Arc::new(phase_1()) as Arc<DynStep<Cube3x3>>,
             Arc::new(phase_2()),
         ])
     }

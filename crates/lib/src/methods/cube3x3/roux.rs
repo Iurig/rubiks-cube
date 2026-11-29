@@ -2,7 +2,7 @@ use std::sync::{Arc, LazyLock};
 
 use super::helpers::{chain_steps, set_options};
 use crate::{
-    AlgSet, BuildContext, Cube3x3, Indexed, Method, Piece3x3, PieceSet, SearchStep, Step,
+    AlgSet, BuildContext, Cube3x3, DynStep, Indexed, Method, Piece3x3, PieceSet, SearchStep,
     methods::Technique,
 };
 
@@ -138,7 +138,7 @@ impl Method<Cube3x3> for Roux {
 
         let after_cmll = PieceSet::from_algset(&LSE_KEEPING_CORNERS);
 
-        let cmll_tech: Vec<Arc<dyn Step<Cube3x3>>> = match self.cmll {
+        let cmll_tech: Vec<Arc<DynStep<Cube3x3>>> = match self.cmll {
             Cmll::OneLook => chain_steps!(
                 moves: &CMLL_ALGS.combined_with(&LSE_MOVES),
                 goal: &LSE_KEEPING_CORNERS,
@@ -161,7 +161,7 @@ impl Method<Cube3x3> for Roux {
             .concat(),
         };
 
-        let lse_tech: Vec<Arc<dyn Step<Cube3x3>>> = match self.lse {
+        let lse_tech: Vec<Arc<DynStep<Cube3x3>>> = match self.lse {
             Lse::Eolr => vec![Arc::new(
                 SearchStep::builder("LSE", LSE_MOVES.clone())
                     .expect_solved(after_cmll)

@@ -6,8 +6,8 @@ use std::{
 use itertools::iproduct;
 
 use crate::{
-    AlgSet, Algorithm, ByIdentity, Cube3x3, Mask, Piece3x3, PieceSet, Puzzle, Step, StepError,
-    StepSolution,
+    AlgSet, Algorithm, ByIdentity, Cube3x3, DynStep, Mask, Piece3x3, PieceSet, Puzzle, Step,
+    StepError, StepSolution,
     methods::step::combine_pruned::{PruneTable, PrunedCombine, PrunedGoal},
 };
 
@@ -18,7 +18,7 @@ macro_rules! include_multiple_str {
 }
 pub(crate) use include_multiple_str;
 
-pub(super) fn into_steps<P: Puzzle>(step: impl Step<P> + 'static) -> Vec<Arc<dyn Step<P>>> {
+pub(super) fn into_steps<P: Puzzle>(step: impl Step<Puzzle = P> + 'static) -> Vec<Arc<DynStep<P>>> {
     vec![Arc::new(step)]
 }
 
@@ -100,7 +100,7 @@ macro_rules! __chain_steps {
 
     (@stages $moves:ident, $free:ident, $goal:ident, $befores:tt, [$($steps:expr),*],
      $name:literal $(,)?) => {{
-        let steps: Vec<::std::sync::Arc<dyn $crate::Step<$crate::Cube3x3>>> = vec![
+        let steps: Vec<::std::sync::Arc<$crate::DynStep<$crate::Cube3x3>>> = vec![
             $($steps,)*
             $crate::__chain_steps!(@choose $moves, $free, $name, $befores, ($crate::PieceSet::from_algset($goal))),
         ];
@@ -125,7 +125,7 @@ macro_rules! __chain_steps {
     };
 
     (@row $moves:ident, $free:ident, $name:literal, $before:expr, ($($after:expr),+)) => {{
-        let row: Vec<::std::sync::Arc<dyn $crate::Step<$crate::Cube3x3>>> = vec![$(
+        let row: Vec<::std::sync::Arc<$crate::DynStep<$crate::Cube3x3>>> = vec![$(
             ::std::sync::Arc::new(
                 $crate::SearchStep::builder($name, $moves.clone())
                     .expect_solved($before)
@@ -262,7 +262,8 @@ impl LastLayer {
     }
 }
 
-impl Step<Cube3x3> for LastLayer {
+impl Step for LastLayer {
+    type Puzzle = Cube3x3;
     fn name(&self) -> &str {
         &self.name
     }
