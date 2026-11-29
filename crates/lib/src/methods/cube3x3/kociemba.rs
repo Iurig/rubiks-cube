@@ -164,7 +164,9 @@ fn phase_2() -> PrunedCombine<Cube3x3> {
 #[derive(Clone, Debug, Default, Eq, Hash, PartialEq)]
 pub struct Kociemba;
 
-impl Method<Cube3x3> for Kociemba {
+impl Method for Kociemba {
+    type Puzzle = Cube3x3;
+
     fn to_technique(&self) -> Technique<Cube3x3> {
         Technique::new([
             Arc::new(phase_1()) as Arc<DynStep<Cube3x3>>,

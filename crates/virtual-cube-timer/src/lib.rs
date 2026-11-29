@@ -41,7 +41,8 @@ pub enum ValidMethods {
     Zz,
 }
 
-impl Method<Cube3x3> for ValidMethods {
+impl Method for ValidMethods {
+    type Puzzle = Cube3x3;
     fn new() -> Self {
         Self::default()
     }

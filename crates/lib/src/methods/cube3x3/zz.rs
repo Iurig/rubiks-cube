@@ -79,7 +79,9 @@ impl Default for LL {
     }
 }
 
-impl Method<Cube3x3> for ZZ {
+impl Method for ZZ {
+    type Puzzle = Cube3x3;
+
     fn to_technique(&self) -> Technique<Cube3x3> {
         let eoline_tech = match self.eoline {
             EoLine => chain_steps!(moves: &EO_LINE_MOVES, goal: &F2L_MOVES, "EO Line"),

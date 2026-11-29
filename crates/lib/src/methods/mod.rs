@@ -376,9 +376,12 @@ fn run_steps<P: Puzzle>(
 /// parameters, collapses to a different [`Technique`]. Implementation of [`Method`] usually starts
 /// by defining a type to hold such parameters, then how to get a sequence of steps from such
 /// parameters.
-pub trait Method<P: Puzzle>: Debug + Default {
+pub trait Method: Debug + Default {
+    /// The [`Puzzle`](crate::Puzzle) this method operates on.
+    type Puzzle: Puzzle;
+
     /// Converts a parametrized [`Method`] to a specific [`Technique`]
-    fn to_technique(&self) -> Technique<P>;
+    fn to_technique(&self) -> Technique<Self::Puzzle>;
 
     /// Constructs a default [`Method`].
     #[must_use]
@@ -392,7 +395,7 @@ pub trait Method<P: Puzzle>: Debug + Default {
     /// # Errors
     /// The first [`SolveError`]. No later step runs, and `puzzle` is left as the failing step
     /// left it.
-    fn solve(&self, puzzle: &mut P) -> Result<MethodSolution<P>, SolveError>
+    fn solve(&self, puzzle: &mut Self::Puzzle) -> Result<MethodSolution<Self::Puzzle>, SolveError>
     where
         Self: Sized,
     {
@@ -420,8 +423,8 @@ pub trait Method<P: Puzzle>: Debug + Default {
     /// ```
     fn solve_steps(
         &self,
-        puzzle: &mut P,
-    ) -> impl Iterator<Item = Result<StepSolution<P>, SolveError>>
+        puzzle: &mut Self::Puzzle,
+    ) -> impl Iterator<Item = Result<StepSolution<Self::Puzzle>, SolveError>>
     where
         Self: Sized,
     {

@@ -98,7 +98,9 @@ static LSE_MOVES: LazyLock<AlgSet<Cube3x3>> = LazyLock::new(|| AlgSet::from_stat
 static LSE_KEEPING_CORNERS: LazyLock<AlgSet<Cube3x3>> =
     LazyLock::new(|| AlgSet::from_static("M\n U M U'"));
 
-impl Method<Cube3x3> for Roux {
+impl Method for Roux {
+    type Puzzle = Cube3x3;
+
     fn to_technique(&self) -> Technique<Cube3x3> {
         let fb_tech = match self.first_block {
             FirstBlock::OneLook => chain_steps!(

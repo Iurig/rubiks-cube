@@ -2,7 +2,7 @@ use std::{fmt::Display, fs, io::ErrorKind, path::PathBuf, str::FromStr, time::Du
 
 use anyhow::{Result, anyhow};
 use dirs::config_dir;
-use rubiks_cube::{Algorithm, Cube3x3, MethodSolution, Reconstruction};
+use rubiks_cube::{Algorithm, Cube3x3, Method, MethodSolution, Reconstruction};
 use serde_with::{DeserializeFromStr, SerializeDisplay};
 
 use crate::{
@@ -15,13 +15,13 @@ pub struct SolveList(Vec<(usize, TimedSolve)>);
 
 #[derive(Debug, Clone, PartialEq, Eq, SerializeDisplay, DeserializeFromStr)]
 pub struct TimedSolve {
-    recon: Reconstruction<Cube3x3, ValidMethods>,
+    recon: Reconstruction<ValidMethods>,
     time: Duration,
 }
 
 impl TimedSolve {
     #[must_use]
-    pub const fn new(recon: Reconstruction<Cube3x3, ValidMethods>, time: Duration) -> Self {
+    pub const fn new(recon: Reconstruction<ValidMethods>, time: Duration) -> Self {
         Self { recon, time }
     }
 
@@ -31,7 +31,7 @@ impl TimedSolve {
     }
 
     #[must_use]
-    pub const fn solution(&self) -> &MethodSolution<Cube3x3> {
+    pub const fn solution(&self) -> &MethodSolution<<ValidMethods as Method>::Puzzle> {
         self.recon.solution()
     }
 
