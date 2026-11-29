@@ -99,13 +99,11 @@ fn main() -> anyhow::Result<()> {
 fn reconstruct_n(n: u32, method: &ValidMethods) -> anyhow::Result<SolveList> {
     let mut recons = Vec::new();
     let technique = match method {
-        ValidMethods::Roux => &<rubiks_cube::Roux as rubiks_cube::Method<Cube3x3>>::new()
+        ValidMethods::Roux => &<rubiks_cube::Roux as rubiks_cube::Method>::new()
             .first_block(FirstBlock::SquarePair)
             .second_block(SecondBlock::EdgePairPair)
             .to_technique(),
-        ValidMethods::Zz => {
-            &<rubiks_cube::ZZ as rubiks_cube::Method<Cube3x3>>::new().to_technique()
-        }
+        ValidMethods::Zz => &<rubiks_cube::ZZ as rubiks_cube::Method>::new().to_technique(),
     };
     for _ in 0..n {
         let scramble = Cube3x3::scramble()?;

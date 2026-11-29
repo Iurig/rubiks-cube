@@ -1,4 +1,4 @@
-//! Utilities for [`Method`], [`Technique`], and [`Step`].
+//! Utilities for [`Method`], [`Technique`], and [`Step`](crate::Step).
 pub(crate) mod cube3x3;
 //pub mod neutrality;
 pub(crate) mod context;
@@ -24,12 +24,12 @@ use crate::{
     PieceSet, SolveError, TechniqueError,
     methods::{
         context::{BuildContext, GLOBAL},
-        step::{Step, StepBuilder},
+        step::{DynStep, StepBuilder},
     },
     puzzles::Puzzle,
 };
 
-/// The ordered list of [`Step`]s that a [`Method`] runs, built by
+/// The ordered list of [`Step`](crate::Step)s that a [`Method`] runs, built by
 /// [`to_technique`](Method::to_technique) from the method's options.
 ///
 /// [`Roux`](crate::Roux) gives the Roux steps for [`Cube3x3`](crate::Cube3x3). Any other list
@@ -48,7 +48,7 @@ use crate::{
 /// ```
 #[derive(Clone, Debug)]
 pub struct Technique<P: Puzzle> {
-    steps: Vec<Arc<dyn Step<P>>>,
+    steps: Vec<Arc<DynStep<P>>>,
     // neutrality: Neutrality<P>,
 }
 
@@ -91,7 +91,7 @@ pub struct TechniqueBuilder<P: Puzzle> {
 }
 
 impl<P: Puzzle> TechniqueBuilder<P> {
-    /// Adds a [`Step`] to the final technique, constructed from a [`StepBuilder`].
+    /// Adds a [`Step`](crate::Step) to the final technique, constructed from a [`StepBuilder`].
     ///
     /// It constructs the step's goal to be the next step's
     /// [`assumed_solved`](StepBuilder::assumed_solved) and its own
@@ -103,7 +103,7 @@ impl<P: Puzzle> TechniqueBuilder<P> {
         self
     }
 
-    /// Adds the final [`Step`] of a technique.
+    /// Adds the final [`Step`](crate::Step) of a technique.
     ///
     /// It constructs its [`assumed_solved`](StepBuilder::assumed_solved) based on its
     /// [`allowed_sequences`](StepBuilder::allowed_sequences).
@@ -176,7 +176,7 @@ impl<P: Puzzle> TechniqueBuilder<P> {
 }
 
 impl<P: Puzzle> Index<usize> for Technique<P> {
-    type Output = dyn Step<P>;
+    type Output = DynStep<P>;
     #[expect(
         clippy::indexing_slicing,
         reason = "implementing indexing is supposed to be able to panic"
@@ -186,8 +186,8 @@ impl<P: Puzzle> Index<usize> for Technique<P> {
     }
 }
 
-impl<P: Puzzle> FromIterator<Arc<dyn Step<P>>> for Technique<P> {
-    fn from_iter<T: IntoIterator<Item = Arc<dyn Step<P>>>>(iter: T) -> Self {
+impl<P: Puzzle> FromIterator<Arc<DynStep<P>>> for Technique<P> {
+    fn from_iter<T: IntoIterator<Item = Arc<DynStep<P>>>>(iter: T) -> Self {
         Self {
             steps: iter.into_iter().collect(),
             // neutrality: Neutrality::default(),
@@ -196,25 +196,25 @@ impl<P: Puzzle> FromIterator<Arc<dyn Step<P>>> for Technique<P> {
 }
 
 impl<P: Puzzle> IntoIterator for Technique<P> {
-    type IntoIter = <Vec<Arc<dyn Step<P>>> as IntoIterator>::IntoIter;
-    type Item = Arc<dyn Step<P>>;
+    type IntoIter = <Vec<Arc<DynStep<P>>> as IntoIterator>::IntoIter;
+    type Item = Arc<DynStep<P>>;
     fn into_iter(self) -> Self::IntoIter {
         self.steps.into_iter()
     }
 }
 
-/// Iterator over [Step] references.
+/// Iterator over [`Step`](crate::Step) references.
 #[derive(Debug, Clone)]
 pub struct Steps<'a, P>(
     #[expect(
         clippy::type_complexity,
         reason = "inherently complex, but grey-boxed type"
     )]
-    Map<std::slice::Iter<'a, Arc<dyn Step<P>>>, fn(&'a Arc<dyn Step<P>>) -> &'a dyn Step<P>>,
+    Map<std::slice::Iter<'a, Arc<DynStep<P>>>, fn(&'a Arc<DynStep<P>>) -> &'a DynStep<P>>,
 );
 
 impl<'a, P: Puzzle> Iterator for Steps<'a, P> {
-    type Item = &'a dyn Step<P>;
+    type Item = &'a DynStep<P>;
     fn next(&mut self) -> Option<Self::Item> {
         self.0.next()
     }
@@ -235,7 +235,7 @@ impl<P: Puzzle> FusedIterator for Steps<'_, P> {}
 
 impl<'a, P: Puzzle> IntoIterator for &'a Technique<P> {
     type IntoIter = Steps<'a, P>;
-    type Item = &'a dyn Step<P>;
+    type Item = &'a DynStep<P>;
     fn into_iter(self) -> Self::IntoIter {
         Steps(self.steps.iter().map(|s| &**s))
     }
@@ -243,7 +243,7 @@ impl<'a, P: Puzzle> IntoIterator for &'a Technique<P> {
 
 impl<P: Puzzle> Technique<P> {
     /// Constructor for a technique: takes in any
-    pub fn new(steps: impl IntoIterator<Item = Arc<dyn Step<P>>>) -> Self {
+    pub fn new(steps: impl IntoIterator<Item = Arc<DynStep<P>>>) -> Self {
         Self {
             steps: steps.into_iter().collect(),
             // neutrality: Neutrality::default(),
@@ -271,7 +271,7 @@ impl<P: Puzzle> Technique<P> {
     }
 
     /// Returns the steps of the Technique as an [`Iterator`].
-    pub fn steps(&self) -> impl Iterator<Item = &dyn Step<P>> {
+    pub fn steps(&self) -> impl Iterator<Item = &DynStep<P>> {
         self.steps.iter().map(|s| &**s)
     }
 
@@ -285,7 +285,7 @@ impl<P: Puzzle> Technique<P> {
     }
 
     /// Iterate over the steps of the technique by reference.
-    pub fn iter(&self) -> impl Iterator<Item = &dyn Step<P>> {
+    pub fn iter(&self) -> impl Iterator<Item = &DynStep<P>> {
         self.into_iter()
     }
 
@@ -304,7 +304,7 @@ impl<P: Puzzle> Technique<P> {
     // Constructs the [`Technique`] with a given neutrality.
     // #[must_use]
     // fn with_neutrality(
-    //     steps: impl IntoIterator<Item = Arc<dyn Step<P>>>,
+    //     steps: impl IntoIterator<Item = Arc<DynStep<P>>>,
     //     // neutrality: Neutrality<P>,
     // ) -> Self {
     //     Self {
@@ -322,10 +322,10 @@ impl<P: Puzzle> Technique<P> {
 }
 
 /// Runs `steps` in order on `puzzle`, one per `next()`. Before each step it checks
-/// [`can_solve`](Step::can_solve), after it [`is_done`](Step::is_done), and it yields nothing
-/// after the first error.
+/// [`can_solve`](crate::Step::can_solve), after it [`is_done`](crate::Step::is_done), and it yields
+/// nothing after the first error.
 fn run_steps<P: Puzzle>(
-    steps: impl IntoIterator<Item = Arc<dyn Step<P>>>,
+    steps: impl IntoIterator<Item = Arc<DynStep<P>>>,
     puzzle: &mut P,
 ) -> impl Iterator<Item = Result<StepSolution<P>, SolveError>> {
     let mut failed = false;
@@ -376,9 +376,12 @@ fn run_steps<P: Puzzle>(
 /// parameters, collapses to a different [`Technique`]. Implementation of [`Method`] usually starts
 /// by defining a type to hold such parameters, then how to get a sequence of steps from such
 /// parameters.
-pub trait Method<P: Puzzle>: Debug + Default {
+pub trait Method: Debug + Default {
+    /// The [`Puzzle`] this method operates on.
+    type Puzzle: Puzzle;
+
     /// Converts a parametrized [`Method`] to a specific [`Technique`]
-    fn to_technique(&self) -> Technique<P>;
+    fn to_technique(&self) -> Technique<Self::Puzzle>;
 
     /// Constructs a default [`Method`].
     #[must_use]
@@ -392,7 +395,7 @@ pub trait Method<P: Puzzle>: Debug + Default {
     /// # Errors
     /// The first [`SolveError`]. No later step runs, and `puzzle` is left as the failing step
     /// left it.
-    fn solve(&self, puzzle: &mut P) -> Result<MethodSolution<P>, SolveError>
+    fn solve(&self, puzzle: &mut Self::Puzzle) -> Result<MethodSolution<Self::Puzzle>, SolveError>
     where
         Self: Sized,
     {
@@ -402,7 +405,7 @@ pub trait Method<P: Puzzle>: Debug + Default {
     /// Solves `puzzle` one step at a time. Each call to `next()` runs the next step and yields
     /// its solution, so a caller can time a step or report progress before the next one runs.
     ///
-    /// After each step the iterator checks the step's [`is_done`](Step::is_done). The first
+    /// After each step the iterator checks the step's [`is_done`](crate::Step::is_done). The first
     /// failure is yielded as an `Err`, and the iterator yields nothing after it. `puzzle` is
     /// left as the last step that ran left it.
     ///
@@ -420,8 +423,8 @@ pub trait Method<P: Puzzle>: Debug + Default {
     /// ```
     fn solve_steps(
         &self,
-        puzzle: &mut P,
-    ) -> impl Iterator<Item = Result<StepSolution<P>, SolveError>>
+        puzzle: &mut Self::Puzzle,
+    ) -> impl Iterator<Item = Result<StepSolution<Self::Puzzle>, SolveError>>
     where
         Self: Sized,
     {
@@ -438,7 +441,7 @@ mod tests {
 
     use std::{assert_matches, error::Error};
 
-    use crate::{AlgSet, Cube3x3, Edge, PieceSet, SearchStep, SolveErrorKind, StepError};
+    use crate::{AlgSet, Cube3x3, Edge, PieceSet, SearchStep, SolveErrorKind, Step, StepError};
 
     use super::{test_steps::FixedStep, *};
 
@@ -454,7 +457,7 @@ mod tests {
 
     #[test]
     fn a_method_step_that_returns_but_is_not_done_fails_the_solve_naming_it() {
-        let never_done: Arc<dyn Step<Cube3x3>> =
+        let never_done: Arc<DynStep<Cube3x3>> =
             Arc::new(FixedStep::new("Never done", "", true, false));
         let method = Technique::new([never_done]);
         assert!(!method.is_empty());
@@ -474,7 +477,7 @@ mod tests {
     fn after_a_step_that_cannot_start_the_iterator_yields_nothing_more() {
         let later = FixedStep::new("Later", "", true, true);
         let method = Technique::new([
-            Arc::new(FixedStep::new("Cannot start", "", false, true)) as Arc<dyn Step<Cube3x3>>,
+            Arc::new(FixedStep::new("Cannot start", "", false, true)) as Arc<DynStep<Cube3x3>>,
             Arc::new(later.clone()),
         ]);
         assert!(!method.is_empty());
@@ -517,7 +520,7 @@ mod tests {
 
     #[test]
     fn a_step_that_returns_but_is_not_done_fails_the_solve_naming_it() {
-        let never_done: Arc<dyn Step<Cube3x3>> =
+        let never_done: Arc<DynStep<Cube3x3>> =
             Arc::new(FixedStep::new("Never done", "", true, false));
         let method = Technique::new([never_done]);
 
@@ -533,8 +536,7 @@ mod tests {
 
     #[test]
     fn a_custom_step_error_comes_back_wrapped_and_naming_the_step() {
-        let always_fails: Arc<dyn Step<Cube3x3>> =
-            FixedStep::failing("Always fails", fixed_failure);
+        let always_fails: Arc<DynStep<Cube3x3>> = FixedStep::failing("Always fails", fixed_failure);
         let method = Technique::new([always_fails]);
 
         let result = method.solve(&mut Cube3x3::default());
@@ -559,7 +561,7 @@ mod tests {
             .build()?;
         let later = FixedStep::new("Later", "", true, true);
         let method = Technique::new([
-            Arc::new(solve_uf) as Arc<dyn Step<Cube3x3>>,
+            Arc::new(solve_uf) as Arc<DynStep<Cube3x3>>,
             Arc::new(later.clone()),
         ]);
         let mut cube = Cube3x3::from_moves("U")?;
@@ -583,7 +585,7 @@ mod tests {
     fn after_an_error_the_iterator_yields_nothing_more() {
         let failing = FixedStep::failing("Fails", fixed_failure);
         let later = FixedStep::new("Later", "", true, true);
-        let method = Technique::new([failing as Arc<dyn Step<Cube3x3>>, Arc::new(later.clone())]);
+        let method = Technique::new([failing as Arc<DynStep<Cube3x3>>, Arc::new(later.clone())]);
         let mut cube = Cube3x3::default();
         let mut steps = method.solve_steps(&mut cube);
 
@@ -647,7 +649,7 @@ mod tests {
                 .expect_solved(PieceSet::from_algset(&AlgSet::new()))
                 .clone()
                 .build()?,
-        ) as Arc<dyn Step<Cube3x3>>]);
+        ) as Arc<DynStep<Cube3x3>>]);
         let mut cube = Cube3x3::scrambled_with_seed(1);
         let _cube_as_shown = format!("{cube}");
         println!("{cube}");

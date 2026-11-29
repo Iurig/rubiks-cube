@@ -9,7 +9,7 @@ use std::{
 use rayon::prelude::*;
 
 use crate::{
-    AlgSet, Algorithm, BuildContext, BuildStepError, Inv, Mask, PieceSet, Step, StepError,
+    AlgSet, Algorithm, BuildContext, BuildStepError, DynStep, Inv, Mask, PieceSet, Step, StepError,
     StepSolution,
     error::SearchStepError,
     fast_hash::FxMap,
@@ -141,7 +141,7 @@ impl<P: Puzzle> StepBuilder<P> for SearchStepBuilder<P> {
         &mut self.after
     }
 
-    fn build_in(&self, context: &BuildContext) -> Result<Arc<dyn Step<P>>, BuildStepError> {
+    fn build_in(&self, context: &BuildContext) -> Result<Arc<DynStep<P>>, BuildStepError> {
         Ok(Arc::new(
             Self::build_in(self, context).map_err(|e| BuildStepError::Custom(Box::new(e)))?,
         ))
@@ -438,7 +438,8 @@ impl<P: Puzzle> SearchStep<P> {
     }
 }
 
-impl<P: Puzzle> Step<P> for SearchStep<P> {
+impl<P: Puzzle> Step for SearchStep<P> {
+    type Puzzle = P;
     fn name(&self) -> &str {
         &self.name
     }

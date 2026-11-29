@@ -7,15 +7,15 @@ use std::{fmt::Display, hash::Hash};
 /// Designed so, once a method has been specified, moves can be pushed into it using
 /// [`push`](Reconstruction::push), and step separation is done automatically.
 #[derive(Debug)]
-pub struct Reconstruction<P: Puzzle, M: Method<P>> {
-    scramble: Algorithm<P>,
-    solution: MethodSolution<P>,
+pub struct Reconstruction<M: Method> {
+    scramble: Algorithm<M::Puzzle>,
+    solution: MethodSolution<M::Puzzle>,
     method: M,
-    puzzle: P,
-    technique: Technique<P>,
+    puzzle: M::Puzzle,
+    technique: Technique<M::Puzzle>,
 }
 
-impl<P: Puzzle, M: Method<P> + PartialEq> PartialEq for Reconstruction<P, M> {
+impl<M: Method + PartialEq> PartialEq for Reconstruction<M> {
     fn eq(&self, other: &Self) -> bool {
         self.scramble.eq(&other.scramble)
             && self.solution.eq(&other.solution)
@@ -23,9 +23,9 @@ impl<P: Puzzle, M: Method<P> + PartialEq> PartialEq for Reconstruction<P, M> {
     }
 }
 
-impl<P: Puzzle, M: Method<P> + Eq> Eq for Reconstruction<P, M> {}
+impl<M: Method + Eq> Eq for Reconstruction<M> {}
 
-impl<P: Puzzle, M: Method<P> + Hash> Hash for Reconstruction<P, M> {
+impl<M: Method + Hash> Hash for Reconstruction<M> {
     fn hash<H: std::hash::Hasher>(&self, state: &mut H) {
         self.scramble.hash(state);
         self.solution.hash(state);
@@ -33,7 +33,7 @@ impl<P: Puzzle, M: Method<P> + Hash> Hash for Reconstruction<P, M> {
     }
 }
 
-impl<P: Puzzle, M: Method<P> + Clone> Clone for Reconstruction<P, M> {
+impl<M: Method + Clone> Clone for Reconstruction<M> {
     fn clone(&self) -> Self {
         Self {
             scramble: self.scramble().clone(),
@@ -45,13 +45,13 @@ impl<P: Puzzle, M: Method<P> + Clone> Clone for Reconstruction<P, M> {
     }
 }
 
-impl<P: Puzzle, M: Method<P>> From<Reconstruction<P, M>> for MethodSolution<P> {
-    fn from(value: Reconstruction<P, M>) -> Self {
+impl<M: Method> From<Reconstruction<M>> for MethodSolution<M::Puzzle> {
+    fn from(value: Reconstruction<M>) -> Self {
         value.solution
     }
 }
 
-impl<P: Puzzle, M: Method<P>> Display for Reconstruction<P, M> {
+impl<M: Method> Display for Reconstruction<M> {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         write!(f, "{}\n{}", self.scramble(), self.solution())
     }
@@ -59,21 +59,21 @@ impl<P: Puzzle, M: Method<P>> Display for Reconstruction<P, M> {
 
 /// Pushes all moves in the given iterator on the [`Reconstruction`], checking the appropriate
 /// step for each one.
-impl<P: Puzzle, M: Method<P>> Extend<P::Move> for Reconstruction<P, M> {
-    fn extend<I: IntoIterator<Item = P::Move>>(&mut self, iter: I) {
+impl<M: Method> Extend<<M::Puzzle as Puzzle>::Move> for Reconstruction<M> {
+    fn extend<I: IntoIterator<Item = <M::Puzzle as Puzzle>::Move>>(&mut self, iter: I) {
         for m in iter {
             self.push(m);
         }
     }
 }
 
-impl<P: Puzzle, M: Method<P>> Reconstruction<P, M> {
+impl<M: Method> Reconstruction<M> {
     /// Creates a new [`Reconstruction`].
     #[must_use]
-    pub fn new(scramble: Algorithm<P>, method: M) -> Self {
+    pub fn new(scramble: Algorithm<M::Puzzle>, method: M) -> Self {
         let technique = method.to_technique();
         Self {
-            puzzle: P::default().apply(&scramble),
+            puzzle: M::Puzzle::default().apply(&scramble),
             scramble,
             solution: MethodSolution::with_empty_steps(technique.steps().map(Step::name)),
             method,
@@ -82,12 +82,12 @@ impl<P: Puzzle, M: Method<P>> Reconstruction<P, M> {
     }
 
     /// Getter for the scramble of the [`Reconstruction`].
-    pub const fn scramble(&self) -> &Algorithm<P> {
+    pub const fn scramble(&self) -> &Algorithm<M::Puzzle> {
         &self.scramble
     }
 
     /// Getter for the (possibly partial) solution of the [`Reconstruction`].
-    pub const fn solution(&self) -> &MethodSolution<P> {
+    pub const fn solution(&self) -> &MethodSolution<M::Puzzle> {
         &self.solution
     }
 
@@ -98,7 +98,7 @@ impl<P: Puzzle, M: Method<P>> Reconstruction<P, M> {
 
     /// Pushes a [`Puzzle`]s move at the end of the reconstruction, checking which step that applies
     /// to automatically using [`Reconstruction::method`].
-    pub fn push(&mut self, m: P::Move) {
+    pub fn push(&mut self, m: <M::Puzzle as Puzzle>::Move) {
         let mut candidate_step_index = self
             .solution
             .iter()

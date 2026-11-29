@@ -5,7 +5,7 @@ use crate::methods::cube3x3::helpers::{
     BlockGoal, LastLayer, chain_steps, into_steps, split_by_blocks,
 };
 
-use crate::{AlgSet, Cube3x3, Method, PieceSet, Step, Technique};
+use crate::{AlgSet, Cube3x3, DynStep, Method, PieceSet, Technique};
 
 /// The ZZ method for the 3x3 Rubik's Cube: EO line, first two layers, then last layer.
 #[derive(Clone, Debug, Default, Eq, Hash, PartialEq)]
@@ -79,7 +79,9 @@ impl Default for LL {
     }
 }
 
-impl Method<Cube3x3> for ZZ {
+impl Method for ZZ {
+    type Puzzle = Cube3x3;
+
     fn to_technique(&self) -> Technique<Cube3x3> {
         let eoline_tech = match self.eoline {
             EoLine => chain_steps!(moves: &EO_LINE_MOVES, goal: &F2L_MOVES, "EO Line"),
@@ -91,7 +93,7 @@ impl Method<Cube3x3> for ZZ {
                 PieceSet::from_algset(&F2L_MOVES),
                 F2L_BLOCKS.iter(),
                 F2L_MOVES.clone(),
-            )) as Arc<dyn Step<Cube3x3>>],
+            )) as Arc<DynStep<Cube3x3>>],
         };
 
         let ll_tech = match &self.ll {

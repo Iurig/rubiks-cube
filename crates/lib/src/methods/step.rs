@@ -8,6 +8,7 @@ use dyn_clone::DynClone;
 
 use std::{borrow::Cow, fmt::Debug, sync::Arc};
 
+pub mod all;
 pub mod choose;
 pub mod combine_pruned;
 pub mod search_step;
@@ -24,13 +25,16 @@ pub mod search_step;
 /// and [`Shortest`](crate::Shortest) runs several steps and keeps the shortest result. Implement
 /// this trait to write another kind, such as a step that follows hand-written rules. A step is
 /// `Send + Sync` so that one built step can be shared by many methods through an `Arc`.
-pub trait Step<P: Puzzle>: Send + Sync + Debug {
+pub trait Step: Send + Sync + Debug {
+    /// The [`Puzzle`] the step operates on.
+    type Puzzle: Puzzle;
+
     /// The step's name, as it appears in errors and in the
     /// [`MethodSolution`](crate::MethodSolution) it returns.
     fn name(&self) -> &str;
 
     /// Whether `puzzle` meets this step's goal.
-    fn is_done(&self, puzzle: &P) -> bool;
+    fn is_done(&self, puzzle: &Self::Puzzle) -> bool;
 
     /// Moves `puzzle` to a state that meets this step's goal and returns the moves it applied.
     ///
@@ -41,11 +45,11 @@ pub trait Step<P: Puzzle>: Send + Sync + Debug {
     /// # Errors
     /// A [`StepError`] when the step cannot start on `puzzle` or cannot reach its goal. The
     /// step may leave `puzzle` changed when it fails.
-    fn solve(&self, puzzle: &mut P) -> Result<StepSolution<P>, StepError>;
+    fn solve(&self, puzzle: &mut Self::Puzzle) -> Result<StepSolution<Self::Puzzle>, StepError>;
 
     /// Whether `puzzle` meets this step's pre-requisites. Expensive for expensive-to-solve steps -
     /// override recommended for those.
-    fn can_solve(&self, puzzle: &P) -> bool {
+    fn can_solve(&self, puzzle: &Self::Puzzle) -> bool {
         let mut puzzle_copy = puzzle.clone();
         match self.solve(&mut puzzle_copy) {
             Ok(_) => self.is_done(&puzzle_copy),
@@ -53,6 +57,9 @@ pub trait Step<P: Puzzle>: Send + Sync + Debug {
         }
     }
 }
+
+/// Shorthand for a `dyn Step` of a given puzzle.
+pub type DynStep<P> = dyn Step<Puzzle = P>;
 
 /// A type that can build a [`Step`].
 ///
@@ -79,7 +86,7 @@ pub trait StepBuilder<P: Puzzle>: DynClone + Debug + Send + Sync {
     /// # Errors
     /// Errors if there is not enough information in the builder to build the step. The required
     /// information depends on the step and its [`StepBuilder`]'s implementation.
-    fn build_in(&self, context: &BuildContext) -> Result<Arc<dyn Step<P>>, BuildStepError>;
+    fn build_in(&self, context: &BuildContext) -> Result<Arc<DynStep<P>>, BuildStepError>;
 
     /// Builds the step in a global context.
     ///
@@ -87,7 +94,7 @@ pub trait StepBuilder<P: Puzzle>: DynClone + Debug + Send + Sync {
     ///
     /// # Errors
     /// Same as [`build_in`](Self::build_in).
-    fn build(&self) -> Result<Arc<dyn Step<P>>, BuildStepError> {
+    fn build(&self) -> Result<Arc<DynStep<P>>, BuildStepError> {
         self.build_in(&GLOBAL)
     }
 }
@@ -101,7 +108,8 @@ mod tests {
     #[derive(Debug)]
     struct DefaultCanSolve(FixedStep);
 
-    impl Step<Cube3x3> for DefaultCanSolve {
+    impl Step for DefaultCanSolve {
+        type Puzzle = Cube3x3;
         fn name(&self) -> &str {
             self.0.name()
         }

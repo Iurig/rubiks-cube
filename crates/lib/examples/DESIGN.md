@@ -88,11 +88,11 @@ ALL.split_at_with_name(goal, name)
     let goal: &AlgSet<Cube3x3> = (&OCLL_ALGS);
     let free: &AlgSet<Cube3x3> = (&AlgSet::default());
     {
-        let steps: Vec<Arc<dyn Step<Cube3x3>>> =
+        let steps: Vec<Arc<DynStep<Cube3x3>>> =
                 vec![(Arc::new(Choose::named(
                     "F2L",
                     [{
-                        let row: Vec<Arc<dyn Step<Cube3x3>>> =
+                        let row: Vec<Arc<DynStep<Cube3x3>>> =
                             alloc::boxed::box_assume_init_into_vec_unsafe(
                                 alloc::intrinsics::write_box_via_move(
                                     alloc::boxed::Box::new_uninit(),

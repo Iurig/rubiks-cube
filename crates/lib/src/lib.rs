@@ -109,7 +109,7 @@ pub use methods::{
     cube3x3::{kociemba::Kociemba, roux, roux::Roux, zz, zz::ZZ},
     recon::Reconstruction,
     step::{
-        Step, StepBuilder,
+        DynStep, Step, StepBuilder,
         choose::Shortest,
         search_step::{SearchCache, SearchStep, SearchStepBuilder},
     },

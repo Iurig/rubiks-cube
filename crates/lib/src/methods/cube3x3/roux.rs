@@ -2,7 +2,8 @@ use std::sync::{Arc, LazyLock};
 
 use super::helpers::{chain_steps, set_options};
 use crate::{
-    AlgSet, Cube3x3, Indexed, Method, Piece3x3, PieceSet, SearchStep, Step, methods::Technique,
+    AlgSet, BuildContext, Cube3x3, DynStep, Indexed, Method, Piece3x3, PieceSet, SearchStep,
+    methods::Technique,
 };
 
 /// The Roux method for the 3x3 Rubik's Cube: first block, second block, CMLL, then the last six
@@ -18,12 +19,13 @@ use crate::{
 ///     .first_block(roux::FirstBlock::SquarePair)
 ///     .cmll(roux::Cmll::TwoLook);
 /// ```
-#[derive(Clone, Debug, Default, Eq, Hash, PartialEq)]
+#[derive(Debug, Default, PartialEq, Eq, Hash, Clone)]
 pub struct Roux {
     first_block: FirstBlock,
     second_block: SecondBlock,
     cmll: Cmll,
     lse: Lse,
+    build_context: &'static BuildContext,
 }
 
 impl Roux {
@@ -31,6 +33,12 @@ impl Roux {
     set_options!("second block", second_block, SecondBlock);
     set_options!("CMLL", cmll, Cmll);
     set_options!("LSE", lse, Lse);
+    /// Changes the build context of the current method.
+    #[must_use]
+    pub const fn build_context(mut self, build_context: &'static BuildContext) -> Self {
+        self.build_context = build_context;
+        self
+    }
 }
 
 /// How [`Roux`] builds the first block, the 1x2x3 block on the left.
@@ -90,7 +98,9 @@ static LSE_MOVES: LazyLock<AlgSet<Cube3x3>> = LazyLock::new(|| AlgSet::from_stat
 static LSE_KEEPING_CORNERS: LazyLock<AlgSet<Cube3x3>> =
     LazyLock::new(|| AlgSet::from_static("M\n U M U'"));
 
-impl Method<Cube3x3> for Roux {
+impl Method for Roux {
+    type Puzzle = Cube3x3;
+
     fn to_technique(&self) -> Technique<Cube3x3> {
         let fb_tech = match self.first_block {
             FirstBlock::OneLook => chain_steps!(
@@ -130,7 +140,7 @@ impl Method<Cube3x3> for Roux {
 
         let after_cmll = PieceSet::from_algset(&LSE_KEEPING_CORNERS);
 
-        let cmll_tech: Vec<Arc<dyn Step<Cube3x3>>> = match self.cmll {
+        let cmll_tech: Vec<Arc<DynStep<Cube3x3>>> = match self.cmll {
             Cmll::OneLook => chain_steps!(
                 moves: &CMLL_ALGS.combined_with(&LSE_MOVES),
                 goal: &LSE_KEEPING_CORNERS,
@@ -153,7 +163,7 @@ impl Method<Cube3x3> for Roux {
             .concat(),
         };
 
-        let lse_tech: Vec<Arc<dyn Step<Cube3x3>>> = match self.lse {
+        let lse_tech: Vec<Arc<DynStep<Cube3x3>>> = match self.lse {
             Lse::Eolr => vec![Arc::new(
                 SearchStep::builder("LSE", LSE_MOVES.clone())
                     .expect_solved(after_cmll)
@@ -182,7 +192,7 @@ mod tests {
     use itertools::iproduct;
 
     use super::*;
-    use crate::{Cube3x3, Inv};
+    use crate::{Cube3x3, Inv, methods::context::GLOBAL};
 
     #[test]
     #[ntest::timeout(200)]
@@ -297,6 +307,7 @@ mod tests {
             second_block: sb,
             cmll,
             lse: Lse::Eolr,
+            build_context: &GLOBAL,
         })
     }
 

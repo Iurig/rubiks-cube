@@ -123,7 +123,8 @@ fn may_follow<P: Puzzle>(moveset: &AlgSet<P>) -> Vec<Vec<bool>> {
         .collect()
 }
 
-impl<P: Puzzle> Step<P> for PrunedCombine<P> {
+impl<P: Puzzle> Step for PrunedCombine<P> {
+    type Puzzle = P;
     fn name(&self) -> &str {
         &self.name
     }

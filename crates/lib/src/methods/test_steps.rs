@@ -52,7 +52,8 @@ impl FixedStep {
     }
 }
 
-impl Step<Cube3x3> for FixedStep {
+impl Step for FixedStep {
+    type Puzzle = Cube3x3;
     fn name(&self) -> &str {
         self.name
     }
