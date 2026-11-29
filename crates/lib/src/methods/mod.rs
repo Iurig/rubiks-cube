@@ -1,4 +1,4 @@
-//! Utilities for [`Method`], [`Technique`], and [`Step`].
+//! Utilities for [`Method`], [`Technique`], and [`Step`](crate::Step).
 pub(crate) mod cube3x3;
 //pub mod neutrality;
 pub(crate) mod context;
@@ -29,7 +29,7 @@ use crate::{
     puzzles::Puzzle,
 };
 
-/// The ordered list of [`Step`]s that a [`Method`] runs, built by
+/// The ordered list of [`Step`](crate::Step)s that a [`Method`] runs, built by
 /// [`to_technique`](Method::to_technique) from the method's options.
 ///
 /// [`Roux`](crate::Roux) gives the Roux steps for [`Cube3x3`](crate::Cube3x3). Any other list
@@ -91,7 +91,7 @@ pub struct TechniqueBuilder<P: Puzzle> {
 }
 
 impl<P: Puzzle> TechniqueBuilder<P> {
-    /// Adds a [`Step`] to the final technique, constructed from a [`StepBuilder`].
+    /// Adds a [`Step`](crate::Step) to the final technique, constructed from a [`StepBuilder`].
     ///
     /// It constructs the step's goal to be the next step's
     /// [`assumed_solved`](StepBuilder::assumed_solved) and its own
@@ -103,7 +103,7 @@ impl<P: Puzzle> TechniqueBuilder<P> {
         self
     }
 
-    /// Adds the final [`Step`] of a technique.
+    /// Adds the final [`Step`](crate::Step) of a technique.
     ///
     /// It constructs its [`assumed_solved`](StepBuilder::assumed_solved) based on its
     /// [`allowed_sequences`](StepBuilder::allowed_sequences).
@@ -203,7 +203,7 @@ impl<P: Puzzle> IntoIterator for Technique<P> {
     }
 }
 
-/// Iterator over [Step] references.
+/// Iterator over [`Step`](crate::Step) references.
 #[derive(Debug, Clone)]
 pub struct Steps<'a, P>(
     #[expect(
@@ -322,8 +322,8 @@ impl<P: Puzzle> Technique<P> {
 }
 
 /// Runs `steps` in order on `puzzle`, one per `next()`. Before each step it checks
-/// [`can_solve`](Step::can_solve), after it [`is_done`](Step::is_done), and it yields nothing
-/// after the first error.
+/// [`can_solve`](crate::Step::can_solve), after it [`is_done`](crate::Step::is_done), and it yields
+/// nothing after the first error.
 fn run_steps<P: Puzzle>(
     steps: impl IntoIterator<Item = Arc<DynStep<P>>>,
     puzzle: &mut P,
@@ -377,7 +377,7 @@ fn run_steps<P: Puzzle>(
 /// by defining a type to hold such parameters, then how to get a sequence of steps from such
 /// parameters.
 pub trait Method: Debug + Default {
-    /// The [`Puzzle`](crate::Puzzle) this method operates on.
+    /// The [`Puzzle`] this method operates on.
     type Puzzle: Puzzle;
 
     /// Converts a parametrized [`Method`] to a specific [`Technique`]
@@ -405,7 +405,7 @@ pub trait Method: Debug + Default {
     /// Solves `puzzle` one step at a time. Each call to `next()` runs the next step and yields
     /// its solution, so a caller can time a step or report progress before the next one runs.
     ///
-    /// After each step the iterator checks the step's [`is_done`](Step::is_done). The first
+    /// After each step the iterator checks the step's [`is_done`](crate::Step::is_done). The first
     /// failure is yielded as an `Err`, and the iterator yields nothing after it. `puzzle` is
     /// left as the last step that ran left it.
     ///
