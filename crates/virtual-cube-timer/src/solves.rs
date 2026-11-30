@@ -178,6 +178,8 @@ impl FromStr for SolveList {
 #[cfg(test)]
 mod tests {
 
+    use std::mem::DropGuard;
+
     use anyhow::{Context, Ok};
     use rubiks_cube::{Method, Roux};
 
@@ -277,6 +279,10 @@ mod tests {
             bad_path.to_str().unwrap()
         );
 
+        let bad_path = DropGuard::new(bad_path, |bad_path| {
+            std::fs::remove_file(bad_path).unwrap();
+        });
+
         let error = SolveList::from_solves_file(&bad_path);
         assert_eq!(error?, SolveList::new());
         assert!(bad_path.exists());
@@ -287,7 +293,7 @@ mod tests {
             use std::fs::File;
             use std::os::unix::fs::PermissionsExt;
 
-            let file = File::open(&bad_path)?;
+            let file = File::open(&*bad_path)?;
             let mut mode = file.metadata()?.permissions();
             mode.set_mode(0o200);
             file.set_permissions(mode)?;
@@ -297,7 +303,6 @@ mod tests {
             assert_matches!(error, Err(_));
         }
 
-        fs::remove_file(bad_path)?;
         Ok(())
     }
 }
