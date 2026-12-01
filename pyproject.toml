@@ -13,3 +13,7 @@ reportUnusedFunction = "warning"
 reportUnusedImport = "warning"
 reportUnusedVariable = "warning"
 typeCheckingMode = "recommended"
+
+[tool.pytest.ini_options]
+addopts = ["--doctest-modules", "--doctest-glob=*.md"]
+testpaths = ["crates/twisty-puzzles-py"]
