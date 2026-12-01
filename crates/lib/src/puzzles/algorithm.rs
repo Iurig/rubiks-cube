@@ -31,12 +31,18 @@ use crate::{Cube3x3, Inv, Move3x3, MoveModifier, ParseSequenceError, Puzzle};
 /// # Ok(())
 /// # }
 /// ```
-#[derive(Clone, Debug, Default, Eq, Hash, PartialEq)]
+#[derive(Clone, Debug, Eq, Hash, PartialEq)]
 #[cfg_attr(
     feature = "serde",
     derive(serde_with::SerializeDisplay, serde_with::DeserializeFromStr)
 )]
 pub struct Algorithm<P: Puzzle>(Vec<P::Move>);
+
+impl<P: Puzzle> Default for Algorithm<P> {
+    fn default() -> Self {
+        Self(vec![])
+    }
+}
 
 /// The moves in reverse order, each inverted: applying an algorithm and then its inverse leaves
 /// any state unchanged.
