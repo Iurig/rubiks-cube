@@ -6,18 +6,12 @@ use std::{
 
 use crate::{Algorithm, Cube3x3, ParseSequenceError, puzzles::Puzzle};
 
-/// The moves a method found, as one segment per step, in solving order.
+/// A sequence of [`StepSolution`]s, meant as a solution to a scrambled [`Puzzle`].
 ///
-/// Each segment is the moves a step applied and the name of the step. `Display` prints one line
-/// per segment: the moves in notation, then four spaces, `//`, and the step name. That text is
-/// valid notation, so a scramble followed by its printed solution replays to the solved state:
-///
-/// ```text
-/// F' Uw2 Rw Fw M' E' F2    // FB
-/// U Rw2 U M' U2 Rw' U Rw2 U R    // SB
-/// ```
-///
-/// Build one with [`single_segment`](Self::single_segment), or collect solutions to join them.
+/// To guarantee it respects step boundaries, build one with
+/// [`Method::solve`](crate::Method::solve), or [`push`](crate::Reconstruction::push) individual
+/// moves into a [`Reconstruction`](crate::Reconstruction), then extract the solution
+/// with [`solution()`](crate::Reconstruction::solution).
 #[derive(Clone, Debug, Default, Eq, PartialEq, Hash)]
 #[cfg_attr(
     feature = "serde",
@@ -61,6 +55,8 @@ impl Mul<StepSolution<Self>> for Cube3x3 {
     }
 }
 
+/// Displays as the moves in the notation implemented by [`Puzzle`], followed by the step name as a
+/// comment marked by `//`.
 impl<P: Puzzle> Display for StepSolution<P> {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         writeln!(f, "{}    // {}", self.moves, self.name)?;
@@ -259,6 +255,14 @@ impl<P: Puzzle> IntoIterator for MethodSolution<P> {
         self.step_solutions.into_iter()
     }
 }
+
+/// Returns each [`Display` implementation for
+/// `StepSolution`](StepSolution#impl-Display-for-StepSolution), one line for each step.
+///
+/// ```text
+/// F' Uw2 Rw Fw M' E' F2    // FB
+/// U Rw2 U M' U2 Rw' U Rw2 U R    // SB
+/// ```
 impl<P: Puzzle> Display for MethodSolution<P> {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         for alg in self {
