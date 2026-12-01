@@ -96,6 +96,12 @@ impl<M: Method> Reconstruction<M> {
         &self.method
     }
 
+    /// Verifies if the scramble and solution are inverses of one another, modulo the liberties
+    /// allowed by [`is_solved()`](Puzzle::is_solved).
+    pub fn is_complete(&self) -> bool {
+        self.puzzle.is_solved()
+    }
+
     /// Pushes a [`Puzzle`]s move at the end of the reconstruction, checking which step that applies
     /// to automatically using [`Reconstruction::method`].
     pub fn push(&mut self, m: <M::Puzzle as Puzzle>::Move) {
