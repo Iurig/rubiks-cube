@@ -5,7 +5,7 @@ use crate::algorithm::PyAlgorithm;
 
 /// A standard 3x3 Rubiks Cube
 ///
-/// >>> from twisty_puzzles_py import Cube3x3
+/// >>> from twispy import Cube3x3
 /// >>> cube = Cube3x3()
 /// >>> cube.apply("R U R' U'")
 /// >>> print(cube)
@@ -21,7 +21,7 @@ use crate::algorithm::PyAlgorithm;
 /// >>> cube.apply("U R U' R'")
 /// >>> cube.is_solved()
 /// True
-#[pyclass(name = "Cube3x3", module = "twisty_puzzles_py")]
+#[pyclass(name = "Cube3x3", module = "twispy")]
 pub struct PyCube3x3(Cube3x3);
 
 #[pymethods]

@@ -2879,7 +2879,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "twisty-puzzles-py"
+name = "twispy"
 version = "0.1.0"
 dependencies = [
  "pyo3",

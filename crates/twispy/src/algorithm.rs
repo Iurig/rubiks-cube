@@ -1,7 +1,7 @@
 use pyo3::prelude::*;
 use rubiks_cube::{Algorithm, Cube3x3};
 
-#[pyclass(name = "Algorithm", module = "twisty_puzzle_py")]
+#[pyclass(name = "Algorithm", module = "twispy")]
 pub struct PyAlgorithm(AlgVariants);
 
 macro_rules! impl_algs {

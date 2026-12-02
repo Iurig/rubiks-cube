@@ -4,7 +4,7 @@ pub mod cube3x3;
 
 #[doc = include_str!("../README.md")]
 #[pymodule]
-mod twisty_puzzles_py {
+mod twispy {
     #[pymodule_export]
     use super::algorithm::PyAlgorithm;
     #[pymodule_export]

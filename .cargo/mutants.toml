@@ -1,5 +1,5 @@
 # `tools/` only wraps other crates' binaries; there's no behaviour of ours to test.
-exclude_globs = ["crates/twisty-puzzles-py/**", "tools/**", "crates/virtual-cube-timer/src/view/**"]
+exclude_globs = ["crates/twispy/**", "tools/**", "crates/virtual-cube-timer/src/view/**"]
 exclude_re = [
   "impl Debug",
   "impl Display",

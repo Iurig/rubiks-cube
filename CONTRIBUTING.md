@@ -147,7 +147,7 @@ crates/
       sketch.rs               a design sketch
       DESIGN.md               a document for writing things down while writing to sketch.rs
   virtual-cube-timer/         the command-line tool
-  twisty-puzzles-py/          exported python library
+  twispy/                     exported python library
     src/
       lib.rs
     python/
@@ -165,7 +165,7 @@ For running rust tests (`lib` and `virtual-cube-timer`), use
 cargo test
 ```
 
-For working on `twisty-puzzles-py`, run
+For working on `twispy`, run
 
 ```bash
 uv sync
