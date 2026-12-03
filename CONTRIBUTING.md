@@ -159,13 +159,13 @@ tools/
 
 Requires a Rust toolchain version 1.100.
 
-For running rust tests (`lib` and `virtual-cube-timer`), use
+For running tests (including python ones) use
 
 ```bash
 cargo test
 ```
 
-For working on `twispy`, run
+For seeing individual python tests on `twispy`, run
 
 ```bash
 uv sync
