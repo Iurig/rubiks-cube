@@ -13,5 +13,5 @@ fn pytest() {
     } else {
         panic!("unsupported os")
     };
-    assert!(test_run.is_ok());
+    test_run.unwrap();
 }
