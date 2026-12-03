@@ -1,5 +1,5 @@
 [tool.uv.workspace]
-members = ["crates/twisty-puzzles-py"]
+members = ["crates/twispy"]
 
 [tool.ruff]
 target-version = "py310"
@@ -13,3 +13,7 @@ reportUnusedFunction = "warning"
 reportUnusedImport = "warning"
 reportUnusedVariable = "warning"
 typeCheckingMode = "recommended"
+
+[tool.pytest.ini_options]
+addopts = ["--doctest-modules", "--doctest-glob=*.md"]
+testpaths = ["crates/twispy"]

@@ -2,7 +2,7 @@
 members = [
   "crates/lib",
   "crates/puzzle-ops",
-  "crates/twisty-puzzles-py",
+  "crates/twispy",
   "crates/virtual-cube-timer",
   "tools/cargo-bin",
 ]
