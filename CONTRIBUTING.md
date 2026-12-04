@@ -190,8 +190,15 @@ pre-commit install
 ```
 
 The pre-commit hook uses `committed`, `typos`, `pygrep` and `dprint`, and nightly `rustfmt`. They
-should install on first use if you don't have them. Formatting on save will also be configured to
-use these tools on `Zed` and `VS Code`. Feel free to add config files to your editor in the repo.
+should install on first commit if you don't have them, or on running the pre-commit checks manually
+with:
+
+```bash
+pre-commit run --hook-stage manual --all-files
+```
+
+Formatting on save will also be configured to use these tools on `Zed` and `VS Code`. Feel free to
+add config files to your editor in the repo.
 
 - Manual:
 
@@ -199,7 +206,7 @@ Formatting is done by `dprint`, `rustfmt`, and `ruff`. They format on save on `Z
 after installed. In case they don't install manually with the pre-commit hook:
 
 ```bash
-rustup toolchain install nightly-2020-11-16 --profile minimal --component rustfmt
+rustup toolchain install nightly-2026-11-16 --profile minimal --component rustfmt
 cargo bin --install
 uv tool install ruff@0.17.5
 ```
