@@ -5,8 +5,9 @@ use std::{
 };
 
 use itertools::Itertools;
+use rustc_hash::FxHashSet;
 
-use crate::{AlgSet, Indexed, Puzzle, fast_hash::FxSet};
+use crate::{AlgSet, Indexed, Puzzle};
 
 /// A puzzle with optional labels attached to its pieces, as well as optional orientations.
 ///
@@ -154,9 +155,9 @@ impl<P: Puzzle, L: Marker<P>> Labeled<P, L> {
         I1: IntoIterator<Item: Into<P::Piece>>,
         I2: IntoIterator<Item: Into<P::Piece>>,
     {
-        let perm_iter: FxSet<<P as Puzzle>::Piece> =
+        let perm_iter: FxHashSet<<P as Puzzle>::Piece> =
             permutations.into_iter().map(Into::into).collect();
-        let orient_iter: FxSet<<P as Puzzle>::Piece> =
+        let orient_iter: FxHashSet<<P as Puzzle>::Piece> =
             orientations.into_iter().map(Into::into).collect();
         Self::from_fn(|slot| SlotCondition {
             label: perm_iter.contains(&slot).then_some(L::home(slot)),
@@ -189,6 +190,7 @@ impl<P: Puzzle, L: Marker<P>> Labeled<P, L> {
         clippy::indexing_slicing,
         reason = "every constructor gives a mask one condition per index of `P::Piece`, and `Indexed::index` returns one of them"
     )]
+    #[cfg_attr(coverage_nightly, coverage(off))]
     pub(crate) fn condition(&self, slot: P::Piece) -> &SlotCondition<P, L> {
         &self.0[slot.index()]
     }
@@ -196,6 +198,7 @@ impl<P: Puzzle, L: Marker<P>> Labeled<P, L> {
     /// This mask carried along by `puzzle`: each slot takes the condition of the slot its piece
     /// came from, so labels and orientation requirements travel with the pieces. Applying moves
     /// one at a time with `*` gives the same result as composing once with their product.
+    #[cfg_attr(coverage_nightly, coverage(off))]
     pub(crate) fn composed_with(&self, puzzle: &P) -> Self {
         Self::from_fn(|slot| {
             let source = self.condition(puzzle.piece_at(slot));
@@ -217,8 +220,8 @@ impl<P: Puzzle, L: Marker<P>> Labeled<P, L> {
         I1: IntoIterator<Item = (P::Piece, L::Label)>,
         I2: IntoIterator<Item = P::Piece>,
     {
-        let perm_iter = FxSet::from_iter(labels);
-        let orient_iter: FxSet<<P as Puzzle>::Piece> = FxSet::from_iter(orientations);
+        let perm_iter = FxHashSet::from_iter(labels);
+        let orient_iter: FxHashSet<<P as Puzzle>::Piece> = FxHashSet::from_iter(orientations);
         Self::from_fn(|slot| SlotCondition {
             label: perm_iter
                 .iter()

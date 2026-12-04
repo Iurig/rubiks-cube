@@ -7,12 +7,12 @@ use std::{
 };
 
 use rayon::prelude::*;
+use rustc_hash::FxHashMap;
 
 use crate::{
     AlgSet, Algorithm, BuildContext, BuildStepError, DynStep, Inv, Mask, PieceSet, Step, StepError,
     StepSolution,
     error::SearchStepError,
-    fast_hash::FxMap,
     methods::{
         context::GLOBAL,
         step::{
@@ -39,7 +39,7 @@ type SharedMemo<P> = Arc<Mutex<BfsMemo<P>>>;
 /// sequences grow the same memo, even when built at different times by different methods.
 #[derive(Debug, Default)]
 pub struct SearchCache<P: Puzzle> {
-    memos: Mutex<FxMap<MemoKey<P>, SharedMemo<P>>>,
+    memos: Mutex<FxHashMap<MemoKey<P>, SharedMemo<P>>>,
 }
 
 impl<P: Puzzle> SearchCache<P> {
@@ -47,7 +47,7 @@ impl<P: Puzzle> SearchCache<P> {
     #[must_use]
     pub fn new() -> Self {
         Self {
-            memos: Mutex::new(FxMap::default()),
+            memos: Mutex::new(FxHashMap::default()),
         }
     }
 
@@ -272,7 +272,7 @@ impl<P: Puzzle> SearchStep<P> {
             .memo
             .lock()
             .map_err(|_memo_error| StepError::Custom(Box::new(MemoPoisoned)))?;
-        let mut investigated: FxMap<Mask<P>, Reached<'_, P>> = FxMap::default();
+        let mut investigated: FxHashMap<Mask<P>, Reached<'_, P>> = FxHashMap::default();
         let mut to_search = BTreeMap::from([(Cost::ZERO, vec![(self.mask(p), p.clone(), None)])]);
         let mut best = None;
         // No path can cost less than the two sides' next costs together, so past that `best` is
@@ -330,7 +330,7 @@ impl<P: Puzzle> SearchStep<P> {
         &'a self,
         cost: Cost,
         level: Vec<ForwardState<'a, P>>,
-        investigated: &mut FxMap<Mask<P>, Reached<'a, P>>,
+        investigated: &mut FxHashMap<Mask<P>, Reached<'a, P>>,
         to_search: &mut BTreeMap<Cost, Vec<ForwardState<'a, P>>>,
         best: &mut Option<Best<P>>,
     ) -> Result<(), StepError> {
@@ -406,7 +406,7 @@ impl<P: Puzzle> SearchStep<P> {
         mask: &Mask<P>,
         tail_cost: Cost,
         tail: &Algorithm<P>,
-        investigated: &FxMap<Mask<P>, Reached<'_, P>>,
+        investigated: &FxHashMap<Mask<P>, Reached<'_, P>>,
         best: &mut Option<Best<P>>,
     ) {
         if let Some(state) = investigated.get(mask) {
@@ -419,7 +419,7 @@ impl<P: Puzzle> SearchStep<P> {
     }
 
     /// The moves from the searched state to `cube`, read back through `investigated`.
-    fn path_to(&self, cube: &P, investigated: &FxMap<Mask<P>, Reached<'_, P>>) -> Algorithm<P> {
+    fn path_to(&self, cube: &P, investigated: &FxHashMap<Mask<P>, Reached<'_, P>>) -> Algorithm<P> {
         let mut path = VecDeque::new();
         let mut cube = cube.clone();
         while let Some(sequence) = investigated

@@ -55,6 +55,7 @@ impl Puzzle for Cube3x3 {
             .expect("All Cubes should have all pieces somewhere")
     }
 
+    #[cfg_attr(coverage_nightly, coverage(off))]
     fn piece_at(&self, slot: Self::Piece) -> Self::Piece {
         match slot {
             Self::Piece::Corner(co) => Piece3x3::Corner(self.corners.piece_at(co)),
@@ -63,6 +64,7 @@ impl Puzzle for Cube3x3 {
         }
     }
 
+    #[cfg_attr(coverage_nightly, coverage(off))]
     fn orientation_at(&self, slot: Self::Piece) -> Self::Orientation {
         match slot {
             Self::Piece::Corner(co) => Self::Orientation::Twist(self.corners.orientation_at(co)),
@@ -94,6 +96,7 @@ impl Puzzle for Cube3x3 {
 
 impl Indexed for Piece3x3 {
     const COUNT: usize = Cube3x3::ALL_PIECES.len();
+    #[cfg_attr(coverage_nightly, coverage(off))]
     fn index(&self) -> usize {
         match self {
             Self::Center(c) => *c as usize,
@@ -101,6 +104,7 @@ impl Indexed for Piece3x3 {
             Self::Edge(e) => Center::ALL.len() + Corner::ALL.len() + *e as usize,
         }
     }
+    #[cfg_attr(coverage_nightly, coverage(off))]
     fn from_index(index: usize) -> Self {
         *Cube3x3::ALL_PIECES.get(index).expect("index in 0..COUNT")
     }

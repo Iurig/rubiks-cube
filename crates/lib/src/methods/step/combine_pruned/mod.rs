@@ -228,8 +228,10 @@ impl<P: Puzzle> Step for PrunedCombine<P> {
 
 #[cfg(test)]
 mod tests {
+    use rustc_hash::FxHashSet;
+
     use super::*;
-    use crate::{Cube3x3, fast_hash::FxSet};
+    use crate::Cube3x3;
 
     /// Every face, clockwise, counterclockwise, and double: 18 single moves.
     fn face_turns() -> AlgSet<Cube3x3> {
@@ -293,7 +295,7 @@ mod tests {
         let moveset = face_turns();
         let table = may_follow(&moveset);
         let algs = moveset.algs();
-        let mut all: FxSet<Cube3x3> = FxSet::from_iter([Cube3x3::default()]);
+        let mut all: FxHashSet<Cube3x3> = FxHashSet::from_iter([Cube3x3::default()]);
         let mut pruned = all.clone();
         let mut all_frontier = vec![Cube3x3::default()];
         let mut pruned_frontier = vec![(Cube3x3::default(), None::<usize>)];

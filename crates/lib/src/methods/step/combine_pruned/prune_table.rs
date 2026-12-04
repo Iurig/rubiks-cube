@@ -1,8 +1,8 @@
-use crate::{AlgSet, Indexed, Labeled, Marker, Puzzle, fast_hash::FxHasher};
-
-use std::hash::{BuildHasherDefault, Hash};
+use crate::{AlgSet, Indexed, Labeled, Marker, Puzzle};
 
 use rayon::prelude::*;
+use rustc_hash::FxHasher;
+use std::hash::{BuildHasherDefault, Hash};
 
 #[derive(Clone, Debug)]
 pub struct PruneTable<K: Eq + Hash> {

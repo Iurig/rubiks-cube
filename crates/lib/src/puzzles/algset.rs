@@ -180,7 +180,7 @@ impl AlgSet<Cube3x3> {
 )]
 mod tests {
 
-    use crate::fast_hash::FxSet;
+    use rustc_hash::FxHashSet;
 
     use super::*;
 
@@ -253,14 +253,14 @@ mod tests {
 
     #[test]
     fn from_moves_removes_duplicates() -> anyhow::Result<()> {
-        let expected: FxSet<Algorithm<Cube3x3>> = ["U", "U2", "U'"]
+        let expected: FxHashSet<Algorithm<Cube3x3>> = ["U", "U2", "U'"]
             .into_iter()
             .map(str::parse)
             .collect::<Result<_, _>>()?;
 
         let algset = AlgSet::<Cube3x3>::from_moves("U U2 U' U")?;
 
-        let actual: FxSet<Algorithm<Cube3x3>> = algset.algs().iter().cloned().collect();
+        let actual: FxHashSet<Algorithm<Cube3x3>> = algset.algs().iter().cloned().collect();
         assert_eq!(actual, expected);
 
         Ok(())

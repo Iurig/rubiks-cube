@@ -8,6 +8,7 @@
     clippy::unreachable
 )]
 #![allow(clippy::multiple_crate_versions, reason = "caused by dependencies")]
+#![cfg_attr(coverage_nightly, feature(coverage_attribute))]
 
 //! A model of the 3×3×3 Rubik's Cube, and a solver that solves it the way a person would, one
 //! named step at a time.
@@ -83,7 +84,6 @@
 //! permutation of [`Piece`]s with an orientation per piece in [`zn::Zn`]. The [`Puzzle`] trait
 //! is what the solver needs from a puzzle, and [`Facelets`] shows a cube as a sticker net.
 mod error;
-mod fast_hash;
 pub mod indexed;
 pub mod methods;
 mod ops;

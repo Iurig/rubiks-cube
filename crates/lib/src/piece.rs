@@ -27,6 +27,7 @@ fn random_permutation<const N: usize, P: Piece<N>>(rng: &mut fastrand::Rng) -> [
 }
 
 #[must_use]
+#[cfg_attr(coverage_nightly, coverage(off))]
 #[expect(
     clippy::redundant_pub_crate,
     reason = "`pub(crate)` says `index` is internal even if this module becomes public"
@@ -100,6 +101,7 @@ where
     /// the returned piece can be fed back in as the next slot when tracing a
     /// cycle, the way blind memorization does.
     #[must_use]
+    #[cfg_attr(coverage_nightly, coverage(off))]
     pub const fn piece_at(&self, slot: P) -> P {
         self.permutation[index(slot)]
     }
@@ -110,6 +112,7 @@ where
     /// Centers have no orientation, so on a center configuration this always
     /// returns zero.
     #[must_use]
+    #[cfg_attr(coverage_nightly, coverage(off))]
     pub const fn orientation_at(&self, slot: P) -> Zn<O> {
         self.orientation[index(slot)]
     }

@@ -5,7 +5,7 @@ use std::{
     sync::{Arc, LazyLock, Mutex},
 };
 
-use crate::fast_hash::FxMap;
+use rustc_hash::FxHashMap;
 
 pub type UntypedCache = Arc<dyn Any + Send + Sync>;
 
@@ -47,7 +47,7 @@ pub type UntypedCache = Arc<dyn Any + Send + Sync>;
 /// ```
 #[derive(Default, Debug)]
 pub struct BuildContext {
-    caches: Mutex<FxMap<TypeId, UntypedCache>>,
+    caches: Mutex<FxHashMap<TypeId, UntypedCache>>,
 }
 
 impl Default for &BuildContext {

@@ -153,6 +153,7 @@ impl Rotation {
     pub const ALL: [Self; 3] = [Self::X, Self::Y, Self::Z];
 }
 
+#[cfg_attr(coverage_nightly, coverage(off))]
 impl std::ops::Add for Orientation3x3 {
     type Output = Self;
     #[expect(

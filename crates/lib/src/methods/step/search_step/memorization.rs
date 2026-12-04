@@ -1,6 +1,8 @@
 use std::collections::BTreeMap;
 
-use crate::{AlgSet, Algorithm, Inv, Mask, PieceSet, Puzzle, fast_hash::FxMap};
+use rustc_hash::FxHashMap;
+
+use crate::{AlgSet, Algorithm, Inv, Mask, PieceSet, Puzzle};
 
 /// What a path costs: compared by costly sequences first, then by free sequences.
 #[derive(Clone, Copy, Debug, Eq, Ord, PartialEq, PartialOrd)]
@@ -42,7 +44,7 @@ pub struct BfsMemo<P: Puzzle> {
     /// Every state is filtered through this, so memo keys match the forward search's masks.
     goal: PieceSet<P>,
     /// The settled states: each cost here is final.
-    memorization: FxMap<Mask<P>, (Cost, Algorithm<P>)>,
+    memorization: FxHashMap<Mask<P>, (Cost, Algorithm<P>)>,
     /// By cost: a cheaper path to one of these may still turn up.
     to_deepen: BTreeMap<Cost, Vec<Pending<P>>>,
 }
@@ -53,7 +55,7 @@ impl<P: Puzzle> BfsMemo<P> {
         let mask = Mask::filter_by_piece(&P::default(), &goal);
         Self {
             goal,
-            memorization: FxMap::default(),
+            memorization: FxHashMap::default(),
             to_deepen: BTreeMap::from([(Cost::ZERO, vec![(mask, P::default(), Algorithm::new())])]),
         }
     }

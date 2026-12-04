@@ -29,6 +29,7 @@ impl<const N: usize> Neg for Zn<N> {
 }
 impl<const N: usize> Add for Zn<N> {
     type Output = Self;
+    #[cfg_attr(coverage_nightly, coverage(off))]
     fn add(self, rhs: Self) -> Self {
         Self::new(self.value() + rhs.value())
     }
@@ -92,6 +93,7 @@ impl<const N: usize> Zn<N> {
         clippy::cast_possible_truncation,
         reason = "value % N < N <= 256, so the representative fits a byte"
     )]
+    #[cfg_attr(coverage_nightly, coverage(off))]
     pub const fn new(value: usize) -> Self {
         () = Self::CHECK;
         Self((value % N) as u8)
@@ -99,6 +101,7 @@ impl<const N: usize> Zn<N> {
 
     /// The representative in `0..N`.
     #[must_use]
+    #[cfg_attr(coverage_nightly, coverage(off))]
     pub const fn value(self) -> usize {
         self.0 as usize
     }
