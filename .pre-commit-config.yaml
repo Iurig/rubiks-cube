@@ -31,34 +31,32 @@ repos:
         entry: cargo +nightly-2026-11-16 fmt --all -- --check
         types: [rust]
         pass_filenames: false
-        stages: [pre-commit]
+        stages: [pre-commit, manual]
       - id: dprint
         name: dprint
         language: system
         entry: cargo bin dprint check
         types_or: [markdown, toml, json, yaml]
         pass_filenames: false
-        stages: [pre-commit]
+        stages: [pre-commit, manual]
       - id: ruff-format
         name: ruff format
         language: system
         entry: uv run --only-dev ruff format --check
         types_or: [python, pyi]
         pass_filenames: false
-        stages: [pre-commit]
+        stages: [pre-commit, manual]
       - id: clippy
         name: clippy per feature set (as CI)
         language: system
-        entry: >-
-          bash -c 'for f in "" anstyle ratatui ratatui,anstyle serde serde,anstyle serde,ratatui serde,ratatui,anstyle; do
-          RUSTDOCFLAGS="-D warnings" cargo clippy --workspace --all-targets --features "$f" || exit 1; done'
+        entry: cargo bin cargo-hack clippy -p rubiks-cube --all-targets --feature-powerset --exclude-features sketch -- -D warnings
         types_or: [rust, toml]
         pass_filenames: false
         stages: [manual]
       - id: rustdoc
         name: rustdoc (as CI)
         language: system
-        entry: env "RUSTDOCFLAGS=-D warnings" cargo doc --workspace --no-deps
+        entry: cargo --config 'build.rustdocflags=["-D","warnings"]' doc --workspace --no-deps
         types_or: [rust, toml]
         pass_filenames: false
         stages: [manual]
@@ -72,7 +70,7 @@ repos:
       - id: lib-tests
         name: lib tests
         language: system
-        entry: env "RUSTFLAGS=-D warnings" cargo test --all-features
+        entry: cargo --config 'build.rustflags=["-D", "warnings"]' test --all-features
         types_or: [rust, toml, markdown]
         pass_filenames: false
         stages: [manual]

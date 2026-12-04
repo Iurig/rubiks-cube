@@ -23,17 +23,11 @@ jobs:
           cache: false
           components: rustfmt, clippy
       - uses: Swatinem/rust-cache@v2
+        with:
+          cache-directories: .bin
       - run: rustup toolchain install nightly-2026-11-16 --profile minimal --component rustfmt --no-self-update
       - run: cargo +nightly-2026-11-16 fmt -p rubiks-cube -- --check
-      # `ratatui` turns on `anstyle`, so this lints the code behind every feature but `sketch`.
-      - run: cargo clippy -p rubiks-cube --all-targets --features anstyle -- -D warnings
-      - run: cargo clippy -p rubiks-cube --all-targets --features ratatui -- -D warnings
-      - run: cargo clippy -p rubiks-cube --all-targets --features ratatui,anstyle -- -D warnings
-      - run: cargo clippy -p rubiks-cube --all-targets --features serde -- -D warnings
-      - run: cargo clippy -p rubiks-cube --all-targets --features serde,anstyle -- -D warnings
-      - run: cargo clippy -p rubiks-cube --all-targets --features serde,ratatui -- -D warnings
-      - run: cargo clippy -p rubiks-cube --all-targets --features serde,ratatui,anstyle -- -D warnings
-      - run: cargo clippy -p rubiks-cube --all-targets -- -D warnings
+      - run: cargo bin cargo-hack clippy -p rubiks-cube --all-targets --feature-powerset --exclude-features sketch -- -D warnings
 
   test:
     name: test (${{ matrix.os }})

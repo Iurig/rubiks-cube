@@ -1,6 +1,14 @@
 {
   "python.languageServer": "None",
   "languages": {
+    "Python": {
+      "formatter": {
+        "external": {
+          "command": "uv",
+          "arguments": ["run", "--only-dev", "ruff", "format", "--stdin-filename", "{buffer_path}"]
+        }
+      }
+    },
     "TOML": {
       "formatter": {
         "external": {
@@ -10,7 +18,6 @@
       },
     },
     "Markdown": {
-      "format_on_save": "on",
       "formatter": {
         "external": {
           "command": "cargo",
@@ -34,7 +41,7 @@
         },
       },
     },
-    "yaml": {
+    "YAML": {
       "formatter": {
         "external": {
           "command": "cargo",
