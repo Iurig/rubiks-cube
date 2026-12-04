@@ -3,7 +3,7 @@ use itertools::Itertools;
 use rubiks_cube::*;
 
 #[test]
-#[ntest::timeout(5000)]
+#[cfg_attr(not(coverage), ntest::timeout(5000))]
 fn full_solve_and_checking_bfs() -> anyhow::Result<()> {
     let scr = "U B' D L2 U B2 R2 D2 L2 D' U2 B2 R2 L U2 F' R' B L D'\n";
     let mut scrambled = Cube3x3::from_moves(scr)?;
@@ -49,7 +49,7 @@ fn technique_iterations_agree() -> anyhow::Result<()> {
 }
 
 #[test]
-#[ntest::timeout(7000)]
+#[cfg_attr(not(coverage), ntest::timeout(7000))]
 fn every_roux_option_solves_on_multiple_seeds() -> anyhow::Result<()> {
     use rubiks_cube::roux::*;
     let seeds = 4;
@@ -89,7 +89,7 @@ fn every_roux_option_solves_on_multiple_seeds() -> anyhow::Result<()> {
 }
 
 #[test]
-#[ntest::timeout(2000)]
+#[cfg_attr(not(coverage), ntest::timeout(2000))]
 fn manually_defined_roux_solves() -> anyhow::Result<()> {
     let eolr = SearchStep::builder("EOLR", AlgSet::from_static_parts("M U"))
         .goal(PieceSet::from_algset(&AlgSet::<Cube3x3>::from_static(
@@ -136,7 +136,7 @@ fn skips_work() -> anyhow::Result<()> {
 }
 
 #[test]
-#[ntest::timeout(8000)]
+#[cfg_attr(not(coverage), ntest::timeout(8000))]
 fn zz_solves_the_cube() -> anyhow::Result<()> {
     let mut cube = Cube3x3::scrambled_with_seed(2);
 
@@ -148,7 +148,7 @@ fn zz_solves_the_cube() -> anyhow::Result<()> {
 }
 
 #[test]
-#[ntest::timeout(8000)]
+#[cfg_attr(not(coverage), ntest::timeout(8000))]
 fn every_zz_option_combination_solves() -> anyhow::Result<()> {
     use rubiks_cube::zz::{FirstLook, LL, SecondLook};
     let mut last_layers = vec![LL::OneLook];

@@ -46,5 +46,8 @@ unwrap_used = "warn"
 [workspace.lints.cargo]
 pedantic = "warn"
 
+[workspace.lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ["cfg(coverage)"] }
+
 [profile.dev]
 opt-level = 1

@@ -2,7 +2,7 @@ use rubiks_cube::*;
 use rubiks_cube::{Cube3x3, Method, Puzzle};
 
 #[test]
-#[ntest::timeout(20000)]
+#[cfg_attr(not(coverage), ntest::timeout(20000))]
 fn scramble_and_solve_with_parsing_round_trip() -> anyhow::Result<()> {
     let scramble = Cube3x3::scramble_with_seed(0)?;
     let solution = Roux::default()

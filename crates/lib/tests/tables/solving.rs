@@ -2,7 +2,7 @@ use rayon::iter::{IntoParallelRefIterator, ParallelIterator};
 use rubiks_cube::{Cube3x3, Method, Puzzle, Reconstruction, roux::*};
 
 #[test]
-#[ntest::timeout(15000)]
+#[cfg_attr(not(coverage), ntest::timeout(15000))]
 fn every_roux_option_agrees_with_recon() -> anyhow::Result<()> {
     let seeds = 4;
     let scrambles = (206..206 + seeds)
@@ -38,5 +38,5 @@ fn every_roux_option_agrees_with_recon() -> anyhow::Result<()> {
 }
 
 #[test]
-#[ntest::timeout(200)]
+#[cfg_attr(not(coverage), ntest::timeout(200))]
 fn expand_and_push_agree() {}
