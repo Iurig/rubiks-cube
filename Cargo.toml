@@ -33,6 +33,7 @@ nursery = { level = "warn", priority = -1 }
 pedantic = { level = "warn", priority = -1 }
 perf = { level = "warn", priority = -1 }
 rc_mutex = "warn"
+redundant_pub_crate = "allow"
 string_slice = "warn"
 style = { level = "warn", priority = -1 }
 todo = "warn"

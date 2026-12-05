@@ -6,7 +6,7 @@ use crate::{AlgSet, Algorithm, Inv, Mask, PieceSet, Puzzle};
 
 /// What a path costs: compared by costly sequences first, then by free sequences.
 #[derive(Clone, Copy, Debug, Eq, Ord, PartialEq, PartialOrd)]
-pub struct Cost {
+pub(crate) struct Cost {
     costly: u32,
     free: u32,
 }
@@ -40,7 +40,7 @@ impl Cost {
 type Pending<P> = (Mask<P>, P, Algorithm<P>);
 
 #[derive(Debug, Eq, PartialEq)]
-pub struct BfsMemo<P: Puzzle> {
+pub(crate) struct BfsMemo<P: Puzzle> {
     /// Every state is filtered through this, so memo keys match the forward search's masks.
     goal: PieceSet<P>,
     /// The settled states: each cost here is final.
@@ -51,7 +51,7 @@ pub struct BfsMemo<P: Puzzle> {
 
 impl<P: Puzzle> BfsMemo<P> {
     #[must_use]
-    pub fn new(goal: PieceSet<P>) -> Self {
+    pub(crate) fn new(goal: PieceSet<P>) -> Self {
         let mask = Mask::filter_by_piece(&P::default(), &goal);
         Self {
             goal,

@@ -1,4 +1,9 @@
-#![warn(missing_debug_implementations, missing_docs, unnameable_types)]
+#![warn(
+    missing_debug_implementations,
+    missing_docs,
+    unnameable_types,
+    unreachable_pub
+)]
 #![warn(
     clippy::cargo,
     clippy::panic,
@@ -110,8 +115,8 @@ pub use methods::{
     recon::Reconstruction,
     step::{
         DynStep, Step, StepBuilder,
-        choose::Shortest,
         search_step::{SearchCache, SearchStep, SearchStepBuilder},
+        shortest::Shortest,
     },
 };
 pub use ops::{Inv, Pow};

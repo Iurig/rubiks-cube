@@ -5,7 +5,7 @@ use crate::{
     Orientation3x3, Piece3x3, PieceSet, Puzzle,
     methods::{
         Technique,
-        step::combine_pruned::{PruneTable, PrunedCombine, PrunedGoal},
+        step::pruned_combine::{PruneTable, PrunedCombine, PrunedGoal},
     },
     puzzles::cube3x3::{
         moves::{MovablePart, Move3x3, MoveModifier},

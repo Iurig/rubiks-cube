@@ -1,11 +1,11 @@
 #[cfg(feature = "anstyle")]
-pub mod color_facelets;
-pub mod facelets;
-pub mod moves;
-pub mod ops;
-pub mod pieces;
+pub(crate) mod color_facelets;
+pub(crate) mod facelets;
+pub(crate) mod moves;
+pub(crate) mod ops;
+pub(crate) mod pieces;
 #[cfg(feature = "ratatui")]
-pub mod widget;
+pub(crate) mod widget;
 
 use puzzle_ops::PuzzleOps;
 

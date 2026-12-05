@@ -5,7 +5,7 @@ use rustc_hash::FxHasher;
 use std::hash::{BuildHasherDefault, Hash};
 
 #[derive(Clone, Debug)]
-pub struct PruneTable<K: Eq + Hash> {
+pub(crate) struct PruneTable<K: Eq + Hash> {
     table: papaya::HashMap<K, u8, BuildHasherDefault<FxHasher>>,
 }
 

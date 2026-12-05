@@ -8,7 +8,7 @@ use itertools::iproduct;
 use crate::{
     AlgSet, Algorithm, ByIdentity, Cube3x3, DynStep, Mask, Piece3x3, PieceSet, Puzzle, Step,
     StepError, StepSolution,
-    methods::step::combine_pruned::{PruneTable, PrunedCombine, PrunedGoal},
+    methods::step::pruned_combine::{PruneTable, PrunedCombine, PrunedGoal},
 };
 
 macro_rules! include_multiple_str {
@@ -29,14 +29,14 @@ macro_rules! mask {
 }
 
 #[derive(Debug)]
-pub struct BlockGoal {
+pub(crate) struct BlockGoal {
     goal: Mask<Cube3x3>,
     table: PruneTable<Mask<Cube3x3>>,
 }
 
 impl BlockGoal {
     #[must_use]
-    pub fn new(
+    pub(crate) fn new(
         after: &PieceSet<Cube3x3>,
         block: &PieceSet<Cube3x3>,
         moves: &AlgSet<Cube3x3>,
@@ -59,7 +59,7 @@ impl PrunedGoal<Cube3x3> for &'static BlockGoal {
     }
 }
 
-pub fn split_by_blocks(
+pub(crate) fn split_by_blocks(
     name: impl Into<Cow<'static, str>>,
     before: PieceSet<Cube3x3>,
     blocks: impl IntoIterator<Item = &'static BlockGoal>,
@@ -142,7 +142,7 @@ macro_rules! __chain_steps {
 pub use crate::__chain_steps as chain_steps;
 
 #[derive(Debug, Default)]
-pub struct LastLayer {
+pub(crate) struct LastLayer {
     pub name: Cow<'static, str>,
     pub algs: AlgSet<Cube3x3>,
     oriented: Mask<Cube3x3>,
@@ -184,7 +184,7 @@ fn aufs() -> &'static [Algorithm<Cube3x3>; 4] {
     reason = "rarely constructed, the fields names are documentation enough"
 )]
 #[derive(Clone, Copy, Debug)]
-pub struct LastLayerGoal {
+pub(crate) struct LastLayerGoal {
     corner_orientation: bool,
     corner_permutation: bool,
     edge_orientation: bool,
@@ -231,11 +231,11 @@ impl LastLayer {
     }
 
     #[must_use]
-    pub fn coll(algs: &AlgSet<Cube3x3>) -> Self {
+    pub(crate) fn coll(algs: &AlgSet<Cube3x3>) -> Self {
         Self::new("COLL", algs.or_skip(), LastLayerGoal::SET_UP_EPLL)
     }
     #[must_use]
-    pub fn ocll(algs: &AlgSet<Cube3x3>) -> Self {
+    pub(crate) fn ocll(algs: &AlgSet<Cube3x3>) -> Self {
         let ocll_goal = LastLayerGoal {
             corner_orientation: true,
             corner_permutation: false,
@@ -245,19 +245,19 @@ impl LastLayer {
         Self::new("OCLL", algs.or_skip(), ocll_goal)
     }
     #[must_use]
-    pub fn pll(algs: &AlgSet<Cube3x3>) -> Self {
+    pub(crate) fn pll(algs: &AlgSet<Cube3x3>) -> Self {
         Self::new("PLL", algs.or_skip(), LastLayerGoal::SOLVE_LL)
     }
     #[must_use]
-    pub fn cpll(algs: &AlgSet<Cube3x3>) -> Self {
+    pub(crate) fn cpll(algs: &AlgSet<Cube3x3>) -> Self {
         Self::new("CPLL", algs.or_skip(), LastLayerGoal::SET_UP_EPLL)
     }
     #[must_use]
-    pub fn epll(algs: &AlgSet<Cube3x3>) -> Self {
+    pub(crate) fn epll(algs: &AlgSet<Cube3x3>) -> Self {
         Self::new("EPLL", algs.or_skip(), LastLayerGoal::SOLVE_LL)
     }
     #[must_use]
-    pub fn zbll(algs: &AlgSet<Cube3x3>) -> Self {
+    pub(crate) fn zbll(algs: &AlgSet<Cube3x3>) -> Self {
         Self::new("ZBLL", algs.or_skip(), LastLayerGoal::SOLVE_LL)
     }
 }

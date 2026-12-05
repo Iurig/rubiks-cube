@@ -63,7 +63,7 @@ impl Cube3x3 {
 }
 
 #[derive(Debug, Clone)]
-pub struct WidgetFace3x3 {
+pub(crate) struct WidgetFace3x3 {
     face: [Face; 9],
     color_scheme: ColorScheme3x3,
     background: Color,

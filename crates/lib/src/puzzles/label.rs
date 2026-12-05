@@ -71,7 +71,7 @@ impl<P: Puzzle> Display for Labeled<P, ByMembership> {
 /// What a [`Mask`] asks of one slot: which piece must sit there, and which orientation the piece
 /// there must have. `None` asks nothing.
 #[derive(Clone, Debug, Eq, Hash, PartialEq)]
-pub struct SlotCondition<P: Puzzle, L: Marker<P>> {
+pub(crate) struct SlotCondition<P: Puzzle, L: Marker<P>> {
     pub(crate) label: Option<L::Label>,
     pub(crate) orient: Option<P::Orientation>,
 }

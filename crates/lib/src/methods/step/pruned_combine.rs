@@ -1,6 +1,6 @@
 mod prune_table;
 
-pub use prune_table::PruneTable;
+pub(crate) use prune_table::PruneTable;
 use rayon::prelude::*;
 
 use crate::{AlgSet, Algorithm, Labeled, Marker, Puzzle, Step, StepError, StepSolution};
@@ -13,7 +13,7 @@ use std::{
     sync::atomic::{AtomicU16, Ordering},
 };
 
-pub struct PrunedCombine<P: Puzzle> {
+pub(crate) struct PrunedCombine<P: Puzzle> {
     name: Cow<'static, str>,
     steps: Vec<Box<dyn DistanceStep<P>>>,
     ready_to_solve: Box<dyn Fn(&P) -> bool + Send + Sync>,
@@ -35,7 +35,7 @@ impl<P: Puzzle> Debug for PrunedCombine<P> {
 }
 
 /// One goal of a [`PrunedCombine`]: how many moveset sequences a puzzle is from it.
-pub trait DistanceStep<P: Puzzle>: Debug + Send + Sync {
+pub(crate) trait DistanceStep<P: Puzzle>: Debug + Send + Sync {
     /// How many moveset sequences `puzzle` is from the goal, or `None` if no sequence reaches
     /// it.
     fn distance_from_moves(&self, puzzle: &P) -> Option<u8>;
@@ -44,7 +44,7 @@ pub trait DistanceStep<P: Puzzle>: Debug + Send + Sync {
 /// A goal with a table of how far each state is from it. Every `PrunedGoal` is a
 /// [`DistanceStep`] through the impl below, which is the only code that reads the table, so the
 /// table is always read with the same key it was filled with.
-pub trait PrunedGoal<P: Puzzle>: Debug + Send + Sync {
+pub(crate) trait PrunedGoal<P: Puzzle>: Debug + Send + Sync {
     /// The labels the goal uses: [`ByIdentity`](crate::ByIdentity) when the table must tell pieces
     /// apart, [`ByMembership`](crate::ByMembership) when it only needs to know which slots hold
     /// them.
@@ -68,7 +68,7 @@ impl<P: Puzzle, T: PrunedGoal<P>> DistanceStep<P> for T {
 }
 
 impl<P: Puzzle> PrunedCombine<P> {
-    pub fn new(
+    pub(crate) fn new(
         name: impl Into<Cow<'static, str>>,
         ready_to_solve: impl Fn(&P) -> bool + Send + Sync + 'static,
         iter: impl IntoIterator<Item = impl DistanceStep<P> + 'static>,
