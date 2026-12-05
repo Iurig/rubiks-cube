@@ -2,11 +2,8 @@ use std::sync::{Arc, LazyLock};
 
 use crate::{
     AlgSet, Algorithm, ByIdentity, ByMembership, Cube3x3, DynStep, Edge, Indexed, Mask, Method,
-    Orientation3x3, Piece3x3, PieceSet, Puzzle,
-    methods::{
-        Technique,
-        step::pruned_combine::{PruneTable, PrunedCombine, PrunedGoal},
-    },
+    Orientation3x3, Piece3x3, PieceSet, Puzzle, Technique,
+    methods::step::pruned_combine::{PruneTable, PrunedCombine, PrunedGoal},
     puzzles::cube3x3::{
         moves::{MovablePart, Move3x3, MoveModifier},
         pieces::Face,

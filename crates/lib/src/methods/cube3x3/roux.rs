@@ -3,7 +3,7 @@ use std::sync::{Arc, LazyLock};
 use super::helpers::{chain_steps, set_options};
 use crate::{
     AlgSet, BuildContext, Cube3x3, DynStep, Indexed, Method, Piece3x3, PieceSet, SearchStep,
-    methods::Technique,
+    Technique,
 };
 
 /// The Roux method for the 3x3 Rubik's Cube: first block, second block, CMLL, then the last six

@@ -109,15 +109,19 @@ pub use permutation::Permutation;
 // Methods with options are reexported as modules too (`roux::Cmll`), so the options need no method
 // prefix. `kociemba` has no options.
 pub use methods::{
-    Method, MethodSolution, StepSolution, Technique, TechniqueBuilder,
     context::BuildContext,
     cube3x3::{kociemba::Kociemba, roux, roux::Roux, zz, zz::ZZ},
+    method::Method,
     recon::Reconstruction,
+    solution::MethodSolution,
+    solution::StepSolution,
     step::{
         DynStep, Step, StepBuilder,
         search_step::{SearchCache, SearchStep, SearchStepBuilder},
         shortest::Shortest,
     },
+    technique::Technique,
+    technique::TechniqueBuilder,
 };
 pub use ops::{Inv, Pow};
 pub use piece::{Piece, PieceConfiguration};
