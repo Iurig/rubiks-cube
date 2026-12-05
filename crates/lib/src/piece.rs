@@ -7,7 +7,7 @@ use crate::zn::Zn;
     unnameable_types,
     reason = "This trait only exists to seal private implementations"
 )]
-pub mod private {
+pub(crate) mod private {
     pub trait Sealed {}
 }
 

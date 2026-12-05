@@ -54,7 +54,7 @@ const fn table_index(part: MovablePart, modifier: MoveModifier) -> usize {
     clippy::indexing_slicing,
     reason = "building `ALL_MOVES` asserts every entry sits at its own `table_index`"
 )]
-pub fn cube_state(part: MovablePart, modifier: MoveModifier) -> Cube3x3 {
+pub(super) fn cube_state(part: MovablePart, modifier: MoveModifier) -> Cube3x3 {
     ALL_MOVES[table_index(part, modifier)].cube_state
 }
 

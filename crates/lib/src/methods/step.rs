@@ -8,10 +8,10 @@ use dyn_clone::DynClone;
 
 use std::{borrow::Cow, fmt::Debug, sync::Arc};
 
-pub mod all;
-pub mod pruned_combine;
-pub mod search_step;
-pub mod shortest;
+pub(crate) mod all;
+pub(crate) mod pruned_combine;
+pub(crate) mod search_step;
+pub(crate) mod shortest;
 
 /// One stage of a solving method, such as building the first block in Roux.
 ///

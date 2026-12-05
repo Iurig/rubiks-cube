@@ -1,4 +1,4 @@
-pub mod memorization;
+pub(crate) mod memorization;
 use std::{
     borrow::Cow,
     collections::{BTreeMap, VecDeque, hash_map::Entry},

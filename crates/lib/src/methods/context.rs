@@ -7,7 +7,7 @@ use std::{
 
 use rustc_hash::FxHashMap;
 
-pub type UntypedCache = Arc<dyn Any + Send + Sync>;
+pub(crate) type UntypedCache = Arc<dyn Any + Send + Sync>;
 
 /// Stores the caches for [`Step`](crate::Step)s that need one.
 ///
@@ -99,4 +99,4 @@ impl BuildContext {
 ///
 /// Two steps of the same type share a cache, even if used by different methods. Is used by default
 /// for all methods that don't ask for a cache, but might need it.
-pub static GLOBAL: LazyLock<BuildContext> = LazyLock::new(Default::default);
+pub(crate) static GLOBAL: LazyLock<BuildContext> = LazyLock::new(Default::default);

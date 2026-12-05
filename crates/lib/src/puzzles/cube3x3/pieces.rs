@@ -83,9 +83,10 @@ new_piece!(
     [Ub, Ur, Uf, Ul, Fl, Fr, Br, Bl, Df, Dr, Db, Dl]
 );
 
-pub type CenterConfiguration = PieceConfiguration<Center, CENTERS_COUNT, CENTER_ORIENTATION_COUNT>;
-pub type CornerConfiguration = PieceConfiguration<Corner, CORNERS_COUNT, CO_COUNT>;
-pub type EdgeConfiguration = PieceConfiguration<Edge, EDGES_COUNT, EO_COUNT>;
+pub(crate) type CenterConfiguration =
+    PieceConfiguration<Center, CENTERS_COUNT, CENTER_ORIENTATION_COUNT>;
+pub(crate) type CornerConfiguration = PieceConfiguration<Corner, CORNERS_COUNT, CO_COUNT>;
+pub(crate) type EdgeConfiguration = PieceConfiguration<Edge, EDGES_COUNT, EO_COUNT>;
 /// A [`Cube3x3`](crate::Cube3x3) face.
 ///
 /// An alias for [`Center`].

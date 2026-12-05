@@ -1,4 +1,4 @@
-pub fn ordinal(number: usize) -> String {
+pub(crate) fn ordinal(number: usize) -> String {
     let ending = match number % 10 {
         1 => "st",
         2 => "nd",

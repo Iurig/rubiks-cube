@@ -7,10 +7,10 @@ use std::{
 
 use crate::{Algorithm, ParseMoveError, SolveError, indexed::Indexed};
 
-pub mod algorithm;
-pub mod algset;
-pub mod cube3x3;
-pub mod label;
+pub(crate) mod algorithm;
+pub(crate) mod algset;
+pub(crate) mod cube3x3;
+pub(crate) mod label;
 
 /// A twisty puzzle the solver can work on. [`Cube3x3`](crate::Cube3x3) is the only one so far.
 ///

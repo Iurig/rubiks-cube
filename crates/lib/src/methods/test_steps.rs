@@ -12,7 +12,7 @@ use crate::{Algorithm, Cube3x3, Puzzle, Step, StepError, StepSolution};
 /// `is_done` reports `done`, whatever the cube. It counts how many times `solve` ran; clones
 /// share the count.
 #[derive(Clone, Debug)]
-pub struct FixedStep {
+pub(crate) struct FixedStep {
     name: &'static str,
     moves: &'static str,
     can_solve: bool,
@@ -23,7 +23,12 @@ pub struct FixedStep {
 
 impl FixedStep {
     /// A step that applies `moves` (notation text; `""` for none) and reports `done`.
-    pub fn new(name: &'static str, moves: &'static str, can_solve: bool, done: bool) -> Self {
+    pub(crate) fn new(
+        name: &'static str,
+        moves: &'static str,
+        can_solve: bool,
+        done: bool,
+    ) -> Self {
         Self {
             name,
             moves,
@@ -35,7 +40,7 @@ impl FixedStep {
     }
 
     /// A step whose `solve` always returns `error()` and leaves the cube alone.
-    pub fn failing(name: &'static str, error: fn() -> StepError) -> Arc<Self> {
+    pub(crate) fn failing(name: &'static str, error: fn() -> StepError) -> Arc<Self> {
         Arc::new(Self {
             name,
             moves: "",
@@ -47,7 +52,7 @@ impl FixedStep {
     }
 
     /// How many times `solve` ran.
-    pub fn runs(&self) -> usize {
+    pub(crate) fn runs(&self) -> usize {
         self.runs.load(Ordering::Relaxed)
     }
 }

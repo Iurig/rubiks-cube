@@ -1,4 +1,9 @@
-#![warn(missing_debug_implementations, missing_docs, unnameable_types)]
+#![warn(
+    missing_debug_implementations,
+    missing_docs,
+    unnameable_types,
+    unreachable_pub
+)]
 #![warn(
     clippy::cargo,
     clippy::panic,
