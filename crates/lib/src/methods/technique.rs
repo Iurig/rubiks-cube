@@ -55,9 +55,7 @@ pub struct Technique<P: Puzzle> {
 /// .then(
 ///     SearchStep::builder(
 ///         "CMLL",
-///         AlgSet::from_static_parts(concat!(include_str!(
-///             "methods/cube3x3/algsets/cmll/one_look.txt"
-///         ))),
+///         AlgSet::from_static_parts(concat!(include_str!("cube3x3/algsets/cmll/one_look.txt"))),
 ///     )
 ///     .free_algs(AlgSet::from_static_parts("U"))
 ///     .goal(PieceSet::from_algset(&AlgSet::from_static("U M' U' \n M")))
