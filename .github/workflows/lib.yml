@@ -9,8 +9,6 @@ env:
   CARGO_TERM_COLOR: always
   RUSTDOCFLAGS: -D warnings
 
-# Every command names the package with `-p`. Run across the whole workspace, Cargo would build the
-# library with the features the timer asks for, and the feature sets below would all be the same.
 jobs:
   check:
     name: fmt + clippy
