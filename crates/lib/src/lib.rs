@@ -110,8 +110,8 @@ pub use methods::{
     recon::Reconstruction,
     step::{
         DynStep, Step, StepBuilder,
-        choose::Shortest,
         search_step::{SearchCache, SearchStep, SearchStepBuilder},
+        shortest::Shortest,
     },
 };
 pub use ops::{Inv, Pow};

@@ -8,7 +8,7 @@ use itertools::iproduct;
 use crate::{
     AlgSet, Algorithm, ByIdentity, Cube3x3, DynStep, Mask, Piece3x3, PieceSet, Puzzle, Step,
     StepError, StepSolution,
-    methods::step::combine_pruned::{PruneTable, PrunedCombine, PrunedGoal},
+    methods::step::pruned_combine::{PruneTable, PrunedCombine, PrunedGoal},
 };
 
 macro_rules! include_multiple_str {

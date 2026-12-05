@@ -9,9 +9,9 @@ use dyn_clone::DynClone;
 use std::{borrow::Cow, fmt::Debug, sync::Arc};
 
 pub mod all;
-pub mod choose;
-pub mod combine_pruned;
+pub mod pruned_combine;
 pub mod search_step;
+pub mod shortest;
 
 /// One stage of a solving method, such as building the first block in Roux.
 ///
