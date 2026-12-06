@@ -8,7 +8,7 @@ Issues of any kind are welcome: along with the usual fanfare, I'd gladly take an
 have. API design, code organization, behavior, internal details, are all areas I'm improving as I
 go, and, as such, shouldn't be treated as "set in stone".
 
-### The Library
+## The Library
 
 The cube is the direct product of three independent piece groups:
 
@@ -157,53 +157,48 @@ tools/
 
 ## Building and Testing
 
-Requires a Rust toolchain version 1.100.
+Requires a Rust toolchain.
 
-For running tests (including python ones) use
+To install all tools, run:
 
 ```bash
-cargo test
+cargo install just
+just install
 ```
 
-For seeing individual python tests on `twispy`, run
+Which installs:
+
+- rust stable toolchain: 1.100 or newer is needed for the project itself.
+- uv: for managing the Python library.
+- pre-commit: for pre-commit hooks, as well as running CI checks.
+- rust nightly-2026-11-16 toolchain: for formatting Rust.
+- ruff: for formatting and linting Python.
+- dprint: for formatting other file types.
+- clippy: for linting Rust.
+
+For seeing other commands available on `just`, run bare `just`, or run:
 
 ```bash
-uv sync
+just --list
 ```
 
-Then, for testing
+Before making a PR, it is recommended you run:
 
 ```bash
-uv run pytest
+just check
 ```
 
 ### Formatting
 
 - Automatic (Recommended):
 
-To install the pre-commit hooks used for formatting, make sure you have
-[uv](https://docs.astral.sh/uv/#highlights) installed, then run
-
-```bash
-uv tool install pre-commit
-pre-commit install
-```
-
-The pre-commit hook uses `committed`, `typos`, `pygrep` and `dprint`, and nightly `rustfmt`. They
-should install on first commit if you don't have them, or on running the pre-commit checks manually
-with:
-
-```bash
-pre-commit run --hook-stage manual --all-files
-```
-
-Formatting on save will also be configured to use these tools on `Zed` and `VS Code`. Feel free to
-add config files to your editor in the repo.
+Formatting uses the tools installed [above](##building-and-testing). Formatting on save is
+automatically configured for `Zed`, `VS Code`, and `NeoVim`.
 
 - Manual:
 
 Formatting is done by `dprint`, `rustfmt`, and `ruff`. They format on save on `Zed` and `VS Code`
-after installed. In case they don't install manually with the pre-commit hook:
+after installed. In case they don't install manually with the pre-commit hook, install with:
 
 ```bash
 rustup toolchain install nightly-2026-11-16 --profile minimal --component rustfmt
@@ -211,7 +206,7 @@ cargo bin --install
 uv tool install ruff@0.17.5
 ```
 
-To automatically apply formatting fixes, use:
+Then, format with:
 
 ```bash
 cargo +nightly-2026-11-16 fmt --all

@@ -1,17 +1,18 @@
+set default-list
+
 test:
     cargo test
 
 install:
+    @cargo binstall uv || cargo install uv
     @uv tool install pre-commit
     pre-commit install
-    @pre-commit run rustfmt-nightly > /dev/null
+    @rustup toolchain install nightly-2026-11-16 -c rustfmt -c clippy
     @echo 'rustfmt-nightly installed'
-    @pre-commit run dprint > /dev/null
+    @cargo binstall dprint -y || cargo install dprint
     @echo 'dprint installed'
-    @pre-commit run ruff-format > /dev/null
+    @cargo binstall ruff -y || cargo install ruff
     @echo 'ruff installed'
-    @pre-commit run --hook-stage manual clippy > /dev/null
-    @echo 'clippy installed'
 
 fmt:
     cargo +nightly-2026-11-16 fmt --all
@@ -21,3 +22,6 @@ fmt:
 doc:
     cargo doc -p rubiks-cube --no-deps --open
     pdoc -t ./crates/twispy/pdoc-theme twispy
+
+check:
+    @pre-commit run --hook-stage manual --all-files

@@ -67,8 +67,8 @@ repos:
         types_or: [python, pyi]
         pass_filenames: false
         stages: [manual]
-      - id: lib-tests
-        name: lib tests
+      - id: tests
+        name: tests
         language: system
         entry: cargo --config 'build.rustflags=["-D", "warnings"]' test --all-features
         types_or: [rust, toml, markdown]

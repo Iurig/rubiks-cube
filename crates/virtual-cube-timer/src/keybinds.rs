@@ -90,7 +90,7 @@ impl FromStr for KeyPress {
             .map(|&modif| match modif {
                 "Shift" => Ok(KeyModifiers::SHIFT),
                 "Ctrl" | "Control" => Ok(KeyModifiers::CONTROL),
-                "Alt" => Ok(KeyModifiers::ALT),
+                "Alt" | "Option" => Ok(KeyModifiers::ALT),
                 m => Result::Err(format!("invalid modifier {m}")),
             })
             .try_fold(
