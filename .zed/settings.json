@@ -1,5 +1,6 @@
 {
   "python.languageServer": "None",
+  "format_on_save": "on",
   "languages": {
     "Python": {
       "formatter": {

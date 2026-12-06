@@ -10,6 +10,11 @@ fn pytest() {
             .arg("/C")
             .arg("uv run pytest")
             .output()
+    } else if cfg!(target_os = "macos") {
+        std::process::Command::new("sh")
+            .arg("-c")
+            .arg("uv run pytest")
+            .output()
     } else {
         panic!("unsupported os")
     };
