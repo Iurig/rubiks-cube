@@ -103,6 +103,7 @@ mod tests {
     }
 
     #[test]
+    #[ntest::timeout(200)]
     fn algorithm_then_its_inverse_returns_to_the_start() -> anyhow::Result<()> {
         let alg: Algorithm<Cube3x3> = "R U R' U' R' F R2 U' R' U' R U R' F'".parse()?;
         for seed in 0..20 {

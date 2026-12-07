@@ -217,6 +217,7 @@ fn lse_solves_with_either_move_group_free() -> anyhow::Result<()> {
 }
 
 #[test]
+#[ntest::timeout(10_000)]
 fn fb_solves_with_any_split_of_free_moves() -> anyhow::Result<()> {
     for (costly, free) in [
         ("", "F U R L D B M r"),

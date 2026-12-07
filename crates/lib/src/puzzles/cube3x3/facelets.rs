@@ -606,6 +606,7 @@ mod tests {
     }
 
     #[test]
+    #[ntest::timeout(200)]
     fn every_state_shows_nine_stickers_of_each_colour() {
         for seed in 0..50 {
             let facelets = Cube3x3::scrambled_with_seed(seed).facelets();

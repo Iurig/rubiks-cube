@@ -258,6 +258,7 @@ mod tests {
     use super::*;
 
     #[test]
+    #[ntest::timeout(200)]
     fn index_is_the_position_in_all_pieces() {
         assert_round_trips::<Piece3x3>();
         for (i, &piece) in Cube3x3::ALL_PIECES.iter().enumerate() {
@@ -308,6 +309,7 @@ mod tests {
     }
 
     #[test]
+    #[ntest::timeout(200)]
     fn single_swap_isnt_reachable() {
         assert!(
             !Cube3x3 {
@@ -326,6 +328,7 @@ mod tests {
     }
 
     #[test]
+    #[ntest::timeout(200)]
     fn mul_carries_orientation_along_with_the_piece() -> anyhow::Result<()> {
         // Pre-twist the piece at UFR, then apply R: that piece lands at UBR and
         // its twist is added to the twist R gives the UBR slot.
@@ -340,6 +343,7 @@ mod tests {
     }
 
     #[test]
+    #[ntest::timeout(200)]
     fn multiplying_by_an_algorithm_applies_its_moves_in_order() -> anyhow::Result<()> {
         let alg: Algorithm<Cube3x3> = "R U R' F2".parse()?;
         let start = Cube3x3::scrambled_with_seed(0);
@@ -348,6 +352,7 @@ mod tests {
     }
 
     #[test]
+    #[ntest::timeout(200)]
     fn u_perm_repeats_after_3_applications() {
         use Edge::{Uf, Ul, Ur};
         let u_perm = Cube3x3 {
@@ -358,29 +363,34 @@ mod tests {
     }
 
     #[test]
+    #[ntest::timeout(200)]
     fn default_is_reachable() {
         assert!(Cube3x3::default().is_reachable());
     }
 
     #[test]
+    #[ntest::timeout(200)]
     fn r_is_reachable() -> anyhow::Result<()> {
         assert!(Cube3x3::from_moves("R")?.is_reachable());
         Ok(())
     }
 
     #[test]
+    #[ntest::timeout(200)]
     fn m_is_reachable() -> anyhow::Result<()> {
         assert!(Cube3x3::from_moves("M")?.is_reachable());
         Ok(())
     }
 
     #[test]
+    #[ntest::timeout(200)]
     fn y_is_reachable() -> anyhow::Result<()> {
         assert!(Cube3x3::from_moves("y")?.is_reachable());
         Ok(())
     }
 
     #[test]
+    #[ntest::timeout(200)]
     fn hundred_random_states_are_reachable() {
         for seed in 0..100 {
             assert!(
@@ -392,6 +402,7 @@ mod tests {
 
     /// A random state is solved about once in 4.3 × 10¹⁹ draws.
     #[test]
+    #[ntest::timeout(200)]
     fn a_random_scramble_is_not_solved() {
         assert!(!Cube3x3::scrambled().is_solved());
     }

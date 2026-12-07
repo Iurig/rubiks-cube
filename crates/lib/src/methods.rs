@@ -226,6 +226,7 @@ mod tests {
     }
 
     #[test]
+    #[ntest::timeout(200)]
     fn failed_to_start_returns_state() -> anyhow::Result<()> {
         let one_step_method = Technique::new(vec![Arc::new(
             SearchStep::builder("end", AlgSet::new())
