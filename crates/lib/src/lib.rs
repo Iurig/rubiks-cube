@@ -22,7 +22,10 @@
 //! `b`, in the same order as notation reads:
 //!
 //! ```
-//! use rubiks_cube::{Cube3x3, Inv, Pow, Puzzle};
+//! use rubiks_cube::{
+//!     Cube3x3, Puzzle,
+//!     ops::{Inv, Pow},
+//! };
 //!
 //! # fn main() -> Result<(), Box<dyn std::error::Error>> {
 //! let scramble = Cube3x3::from_moves(
@@ -91,7 +94,7 @@
 mod error;
 pub mod indexed;
 pub mod methods;
-mod ops;
+pub mod ops;
 mod ordinal;
 pub mod permutation;
 mod piece;
@@ -123,7 +126,6 @@ pub use methods::{
     technique::Technique,
     technique::TechniqueBuilder,
 };
-pub use ops::{Inv, Pow};
 pub use piece::{Piece, PieceConfiguration};
 pub use puzzle_ops::PuzzleOps;
 pub use puzzles::cube3x3::{

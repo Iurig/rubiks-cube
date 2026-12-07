@@ -10,7 +10,7 @@ use rayon::prelude::*;
 use rustc_hash::FxHashMap;
 
 use crate::{
-    AlgSet, Algorithm, BuildContext, BuildStepError, DynStep, Inv, Mask, PieceSet, Step, StepError,
+    AlgSet, Algorithm, BuildContext, BuildStepError, DynStep, Mask, PieceSet, Step, StepError,
     StepSolution,
     error::SearchStepError,
     methods::{
@@ -20,6 +20,7 @@ use crate::{
             search_step::memorization::{BfsMemo, Cost},
         },
     },
+    ops::Inv,
 };
 use crate::{Indexed, Puzzle};
 

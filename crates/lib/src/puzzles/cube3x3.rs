@@ -253,7 +253,7 @@ impl Cube3x3 {
 )]
 mod tests {
 
-    use crate::{Piece, Pow, indexed::assert_round_trips, piece::index};
+    use crate::{Piece, indexed::assert_round_trips, ops::Pow, piece::index};
 
     use super::*;
 

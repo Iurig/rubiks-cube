@@ -1,3 +1,8 @@
+//! The [`PuzzleOps`] trait, and other puzzle related operations.
+use std::ops::Mul;
+
+use crate::{Algorithm, Puzzle, StepSolution};
+
 /// A value with a multiplicative inverse.
 pub trait Inv: Sized {
     /// Inverts a state multiplicatively.
@@ -5,7 +10,7 @@ pub trait Inv: Sized {
     /// # Examples
     ///
     /// ```
-    /// use rubiks_cube::Inv;
+    /// use rubiks_cube::ops::Inv;
     /// #[derive(Clone, Debug, PartialEq)]
     /// enum GroupZ2 {
     ///     Zero,
@@ -42,7 +47,7 @@ pub trait Pow: std::ops::Mul<Self, Output = Self> + Clone {
     /// # Examples
     ///
     /// ```
-    /// use rubiks_cube::Pow;
+    /// use rubiks_cube::ops::Pow;
     ///
     /// #[derive(Clone, Debug, PartialEq)]
     /// struct TurnCount(u32);
@@ -72,6 +77,20 @@ pub trait Pow: std::ops::Mul<Self, Output = Self> + Clone {
             _ => self.clone().pow(exponent % 2) * self.pow(exponent / 2).pow(2),
         }
     }
+}
+
+/// Marker trait for [`Puzzle`]s that extend their operations using
+/// [`#[derive(PuzzleOps)]`](puzzle_ops::PuzzleOps).
+///
+/// Automatically derived, don't implement manually.
+pub trait PuzzleOps:
+    Puzzle
+    + From<Algorithm<Self>>
+    + for<'a> From<&'a Algorithm<Self>>
+    + for<'a> Mul<&'a Self::Move>
+    + for<'a> Mul<&'a Algorithm<Self>>
+    + for<'a> Mul<&'a StepSolution<Self>>
+{
 }
 
 #[cfg(test)]

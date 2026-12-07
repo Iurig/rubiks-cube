@@ -1,4 +1,4 @@
-use rubiks_cube::{zn::Zn, *};
+use rubiks_cube::{ops::Pow, zn::Zn, *};
 
 // Handedness pins: one fact from the physical cube per base move, stated as
 // "after the move, the piece now at slot X came from Y". These are the only

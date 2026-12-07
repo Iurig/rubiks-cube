@@ -1,5 +1,8 @@
 use crate::IMPLEMENTED_MOVES;
-use rubiks_cube::*;
+use rubiks_cube::{
+    ops::{Inv, Pow},
+    *,
+};
 
 /// `Puzzle`'s composition law: a move does the same thing to every state, so what it does to
 /// the solved state says where every piece of any state goes, and how it turns.

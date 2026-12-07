@@ -1,4 +1,4 @@
-use rubiks_cube::*;
+use rubiks_cube::{ops::Inv, *};
 use std::error::Error;
 
 #[test]

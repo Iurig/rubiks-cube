@@ -25,7 +25,7 @@ trait Generic:
 #[derive(Debug, PartialEq, Eq, Clone, Copy, Hash, PartialOrd, Ord)]
 enum Empty {}
 
-impl rubiks_cube::Inv for Empty {
+impl rubiks_cube::ops::Inv for Empty {
     fn inv(self) -> Self {
         unreachable!()
     }

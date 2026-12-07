@@ -192,7 +192,7 @@ mod tests {
     use itertools::iproduct;
 
     use super::*;
-    use crate::{Cube3x3, Inv, methods::context::GLOBAL};
+    use crate::{Cube3x3, methods::context::GLOBAL, ops::Inv};
 
     #[test]
     #[cfg_attr(not(coverage), ntest::timeout(200))]

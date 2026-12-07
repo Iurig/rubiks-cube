@@ -2,7 +2,7 @@ use std::collections::BTreeMap;
 
 use rustc_hash::FxHashMap;
 
-use crate::{AlgSet, Algorithm, Inv, Mask, PieceSet, Puzzle};
+use crate::{AlgSet, Algorithm, Mask, PieceSet, Puzzle, ops::Inv};
 
 /// What a path costs: compared by costly sequences first, then by free sequences.
 #[derive(Clone, Copy, Debug, Eq, Ord, PartialEq, PartialOrd)]

@@ -18,7 +18,7 @@ group multiplication. The move table is built on first use.
 ## Quick example
 
 ```rust
-use rubiks_cube::{Cube3x3, Inv, Pow, Puzzle};
+use rubiks_cube::{Cube3x3, ops::{Inv, Pow}, Puzzle};
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     // Apply a sequence to the solved cube, example is Sebastiano Tronto's 16 move FMC WR

@@ -7,7 +7,7 @@ use std::{
 
 use itertools::Itertools;
 
-use crate::{Cube3x3, Inv, Move3x3, MoveModifier, ParseSequenceError, Puzzle};
+use crate::{Cube3x3, Move3x3, MoveModifier, ParseSequenceError, Puzzle, ops::Inv};
 
 /// A sequence of moves applied in order, such as an algorithm or a step's solution.
 ///
@@ -17,7 +17,7 @@ use crate::{Cube3x3, Inv, Move3x3, MoveModifier, ParseSequenceError, Puzzle};
 /// carrying line number and position along the line, 1 indexed.
 ///
 /// ```no_run
-/// use rubiks_cube::{Algorithm, Cube3x3, Inv, MethodSolution};
+/// use rubiks_cube::{Algorithm, Cube3x3, MethodSolution, ops::Inv};
 /// use rubiks_cube::{Kociemba, Method};
 /// # fn main() -> Result<(), Box<dyn std::error::Error>> {
 /// let mut cube = Cube3x3::from_moves("R U R' F2")?;
