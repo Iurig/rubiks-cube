@@ -65,7 +65,7 @@ impl PyCube3x3 {
 
         self.0 = self
             .0
-            .apply_moves(moves)
+            .apply_notation(moves)
             .map_err(|e| PyValueError::new_err(report(&e)))?;
 
         Ok(())

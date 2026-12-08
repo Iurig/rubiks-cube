@@ -23,7 +23,7 @@ use crate::{Face, Mask, Piece, Puzzle, piece::index};
 /// ```
 /// use rubiks_cube::Cube3x3;
 ///
-/// let cube = Cube3x3::from_moves("R")?;
+/// let cube = Cube3x3::from_notation("R")?;
 /// let expected = [
 ///     "    UUF",
 ///     "    UUF",
@@ -497,7 +497,7 @@ mod tests {
     #[test]
     fn r_moves_the_right_column_of_each_face_along_the_ring() -> anyhow::Result<()> {
         assert_eq!(
-            Cube3x3::from_moves("R")?.to_string(),
+            Cube3x3::from_notation("R")?.to_string(),
             net([
                 "UUF",
                 "UUF",
@@ -517,7 +517,7 @@ mod tests {
     #[test]
     fn u_moves_the_top_row_of_the_side_faces() -> anyhow::Result<()> {
         assert_eq!(
-            Cube3x3::from_moves("U")?.to_string(),
+            Cube3x3::from_notation("U")?.to_string(),
             net([
                 "UUU",
                 "UUU",
@@ -538,7 +538,7 @@ mod tests {
     #[test]
     fn f_moves_the_ring_around_the_front_face() -> anyhow::Result<()> {
         assert_eq!(
-            Cube3x3::from_moves("F")?.to_string(),
+            Cube3x3::from_notation("F")?.to_string(),
             net([
                 "UUU",
                 "UUU",
@@ -558,7 +558,7 @@ mod tests {
     #[test]
     fn m_moves_the_middle_column_and_the_centers() -> anyhow::Result<()> {
         assert_eq!(
-            Cube3x3::from_moves("M")?.to_string(),
+            Cube3x3::from_notation("M")?.to_string(),
             net([
                 "UBU",
                 "UBU",
@@ -578,7 +578,7 @@ mod tests {
     #[test]
     fn y_rotates_the_side_faces_whole() -> anyhow::Result<()> {
         assert_eq!(
-            Cube3x3::from_moves("y")?.to_string(),
+            Cube3x3::from_notation("y")?.to_string(),
             net([
                 "UUU",
                 "UUU",
@@ -597,7 +597,7 @@ mod tests {
     #[test]
     fn face_reads_the_same_facelets_display_prints() -> anyhow::Result<()> {
         use Center::{B, D, F, R, U};
-        let facelets = Cube3x3::from_moves("R")?.facelets();
+        let facelets = Cube3x3::from_notation("R")?.facelets();
         assert_eq!(facelets.face(U), &[U, U, F, U, U, F, U, U, F]);
         assert_eq!(facelets.face(B), &[U, B, B, U, B, B, U, B, B]);
         assert_eq!(facelets.face(R), &[R; 9]);
@@ -673,7 +673,7 @@ mod tests {
         for m in [
             "R", "U", "F", "L", "D", "B", "M", "E", "S", "x", "y", "z", "r",
         ] {
-            let there_and_back = Cube3x3::from_moves(&format!("{m} {m}'"))?;
+            let there_and_back = Cube3x3::from_notation(&format!("{m} {m}'"))?;
             assert_eq!(there_and_back.to_string(), solved, "{m}");
         }
         Ok(())
@@ -681,7 +681,7 @@ mod tests {
 
     #[test]
     fn sticker_reads_the_net_by_row_and_column() -> anyhow::Result<()> {
-        let facelets = Cube3x3::from_moves("R")?.facelets();
+        let facelets = Cube3x3::from_notation("R")?.facelets();
         assert_eq!(facelets.sticker((0, 5)), Some(Center::F));
         assert_eq!(facelets.sticker((3, 5)), Some(Center::D));
         assert_eq!(facelets.sticker((3, 9)), Some(Center::U));

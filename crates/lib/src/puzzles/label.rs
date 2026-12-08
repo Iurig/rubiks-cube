@@ -31,8 +31,8 @@ pub struct Labeled<P: Puzzle, L: Marker<P>>(Box<[SlotCondition<P, L>]>);
 ///
 /// # fn main() -> Result<(), Box<dyn std::error::Error>> {
 /// let uf_solved = Mask::from_pieces([Edge::Uf]);
-/// assert!(uf_solved.applies_to(&Cube3x3::from_moves("R")?));
-/// assert!(!uf_solved.applies_to(&Cube3x3::from_moves("U")?));
+/// assert!(uf_solved.applies_to(&Cube3x3::from_notation("R")?));
+/// assert!(!uf_solved.applies_to(&Cube3x3::from_notation("U")?));
 /// # Ok(())
 /// # }
 /// ```

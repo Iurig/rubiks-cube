@@ -513,7 +513,7 @@ mod tests {
                     .map(|_| moves[random.usize(..moves.len())])
                     .collect::<Vec<_>>()
                     .join(" ");
-                let start = Cube3x3::from_moves(&scramble).unwrap();
+                let start = Cube3x3::from_notation(&scramble).unwrap();
                 let step = SearchStep::builder("cost", costly_algs.clone())
                     .free_algs(free_algs.clone())
                     .goal(goal.clone())

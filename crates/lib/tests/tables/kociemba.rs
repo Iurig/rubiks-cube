@@ -61,7 +61,7 @@ fn phase_2_leaves_a_solved_cube_alone() {
 
 #[test]
 fn phase_2_is_not_done_on_an_unsolved_domino_state() {
-    let cube = Cube3x3::from_moves("U R2").unwrap();
+    let cube = Cube3x3::from_notation("U R2").unwrap();
     assert!(!phase(&Kociemba.to_technique(), "Phase 2").is_done(&cube));
 }
 
@@ -69,7 +69,7 @@ fn phase_2_is_not_done_on_an_unsolved_domino_state() {
 /// the sequence that made the state.
 #[test]
 fn phase_2_solves_a_domino_state_in_at_most_its_length() {
-    let start = Cube3x3::from_moves("R2 U F2 D' L2 U2 B2 D R2 U'").unwrap();
+    let start = Cube3x3::from_notation("R2 U F2 D' L2 U2 B2 D R2 U'").unwrap();
     let mut cube = start;
     let solution = phase(&Kociemba.to_technique(), "Phase 2")
         .solve(&mut cube)
@@ -92,13 +92,13 @@ fn phase_2_solves_a_domino_state_in_at_most_its_length() {
 
 #[test]
 fn phase_2_rejects_a_cube_outside_the_domino_subgroup() {
-    let mut cube = Cube3x3::from_moves("R").unwrap();
+    let mut cube = Cube3x3::from_notation("R").unwrap();
     let result = phase(&Kociemba.to_technique(), "Phase 2").solve(&mut cube);
     assert!(
         matches!(result, Err(StepError::UnreachableGoal)),
         "{result:?}"
     );
-    assert_eq!(cube, Cube3x3::from_moves("R").unwrap());
+    assert_eq!(cube, Cube3x3::from_notation("R").unwrap());
 }
 
 #[test]

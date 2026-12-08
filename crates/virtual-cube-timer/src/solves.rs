@@ -205,7 +205,7 @@ mod tests {
                 recon.extend(
                     Roux::new()
                         .solve(
-                            &mut Cube3x3::from_moves(&scramble.to_string())
+                            &mut Cube3x3::from_notation(&scramble.to_string())
                                 .with_context(|| format!("{scramble:?}"))?,
                         )
                         .with_context(|| format!("{scramble:?}"))?
