@@ -15,11 +15,12 @@
 #![allow(clippy::multiple_crate_versions, reason = "caused by dependencies")]
 #![cfg_attr(coverage_nightly, feature(coverage_attribute))]
 
-//! A model of the 3×3×3 Rubik's Cube, and a solver that solves it the way a person would, one
-//! named step at a time.
+//! A library for modeling twisty puzzles and human solving methods.
 //!
-//! A cube state is a [`Cube3x3`]. Moves are cube states too, and `a * b` applies `a` and then
-//! `b`, in the same order as notation reads:
+//! Currently models a [`3x3x3 Rubiks Cube`](Cube3x3), as well as the human methods [`Roux`] and
+//! [`ZZ`], and the [`Kociemba`] method for scramble generation.
+//!
+//! Puzzles, algorithms, and moves can be composed using multiplication interchangeably.
 //!
 //! ```
 //! use rubiks_cube::{
