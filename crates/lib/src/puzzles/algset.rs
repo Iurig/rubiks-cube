@@ -7,26 +7,32 @@ use crate::{
     puzzles::cube3x3::moves::{Move3x3, MoveModifier},
 };
 
-/// A collection of move sequences, each applied as one unit: a single move, or a whole algorithm.
+/// A collection of [`Algorithm`]s.
 ///
-/// For the cube, build one with [`from_parts`](Self::from_parts), [`from_str`](std::str::FromStr),
-/// or [`from_moves`](Self::from_moves), and join several with
-/// [`combined_with`](Self::combined_with).
+/// Used to represent both a traditional algset, but also movesets by having single move
+/// [`Algorithm`]s.
+///
+/// For the cube, build a moveset with [`from_parts`](Self::from_parts),
+/// [`from_str`](std::str::FromStr), or [`from_moves`](Self::from_moves), and an traditional algset
+/// with [`FromIterator<Algorithm>`].
 ///
 /// ```
 /// use rubiks_cube::{AlgSet, Cube3x3};
 /// use std::str::FromStr;
 ///
 /// # fn main() -> Result<(), Box<dyn std::error::Error>> {
+/// # let pll_algs_vec = Vec::<rubiks_cube::Algorithm<Cube3x3>>::new();
 /// // Two algorithms to search with, and the AUF to pass as the free sequences.
 /// let algorithms = AlgSet::<Cube3x3>::from_str("R U R' U R U2 R'\nR U2 R' U' R U' R'")?;
 /// let auf = AlgSet::<Cube3x3>::from_moves("U U2 U'")?;
+/// let pll = AlgSet::from_iter(pll_algs_vec);
+///
 /// # Ok(())
 /// # }
 /// ```
 ///
-/// Two collections with the same sequences are equal and hash alike, whatever order the
-/// sequences were given in and however often each was repeated.
+/// Two collections with the same sequences are equal and hash alike like a
+/// [`HashSet`](std::collections::HashSet), i.e. with no regard for order or repetitions.
 // Every constructor goes through `FromIterator`, which sorts and dedups, so the derived
 // `PartialEq` and `Hash` compare the sequences as a set.
 #[derive(Clone, Debug, Default, Eq, Hash, PartialEq)]

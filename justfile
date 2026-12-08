@@ -13,6 +13,7 @@ install:
     @echo 'dprint installed'
     @cargo binstall ruff -y || cargo install ruff
     @echo 'ruff installed'
+    @uv sync --all-extras --all-groups
 
 fmt:
     cargo +nightly-2026-11-16 fmt --all

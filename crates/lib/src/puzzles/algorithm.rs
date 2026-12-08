@@ -9,12 +9,11 @@ use itertools::Itertools;
 
 use crate::{Cube3x3, Move3x3, MoveModifier, ParseSequenceError, Puzzle, ops::Inv};
 
-/// A sequence of moves applied in order, such as an algorithm or a step's solution.
+/// A [`Puzzle`]s algorithm.
 ///
-/// It prints as its moves separated by spaces, in the crate's notation, so what it prints reads
-/// back as the same moves. It implements [`FromStr`], which parses ignoring line comments written
-/// with `//`, as well as empty lines. [`&str`](std::str)s that can't be parsed will return an error
-/// carrying line number and position along the line, 1 indexed.
+/// It [`Display`]s as its moves separated by spaces, in the crate's notation, so that
+/// `.to_string().parse()?` roundtrips. [`&str`](std::str)s that can't be parsed will return a
+/// [`ParseSequenceError`], which carries the line number and position along the line, 1 indexed.
 ///
 /// ```no_run
 /// use rubiks_cube::{Algorithm, Cube3x3, MethodSolution, ops::Inv};
