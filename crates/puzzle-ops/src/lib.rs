@@ -54,11 +54,13 @@ pub fn puzzle_ops_derive(input: proc_macro::TokenStream) -> proc_macro::TokenStr
     };
 
     let all_impls = quote! {
-        #impl_from_ref_alg
         #impl_from_alg
+        #impl_from_ref_alg
         #impl_mul_ref_move
         #impl_mul_ref_alg
         #impl_mul_ref_step
+
+        impl #impl_generics ::rubiks_cube::ops::PuzzleOps for #name #ty_generics #where_clause { }
     };
 
     all_impls.into()

@@ -31,8 +31,8 @@ pub struct Labeled<P: Puzzle, L: Marker<P>>(Box<[SlotCondition<P, L>]>);
 ///
 /// # fn main() -> Result<(), Box<dyn std::error::Error>> {
 /// let uf_solved = Mask::from_pieces([Edge::Uf]);
-/// assert!(uf_solved.applies_to(&Cube3x3::from_moves("R")?));
-/// assert!(!uf_solved.applies_to(&Cube3x3::from_moves("U")?));
+/// assert!(uf_solved.applies_to(&Cube3x3::from_notation("R")?));
+/// assert!(!uf_solved.applies_to(&Cube3x3::from_notation("U")?));
 /// # Ok(())
 /// # }
 /// ```
@@ -360,6 +360,7 @@ mod tests {
     use super::*;
 
     #[test]
+    #[ntest::timeout(200)]
     fn applies_to_composes_correctly_on_full_cube() {
         let cube = Cube3x3::scrambled_with_seed(0);
         let mask = Mask::from_pieces(Piece3x3::all());
@@ -417,6 +418,7 @@ mod tests {
     }
 
     #[test]
+    #[ntest::timeout(200)]
     fn a_label_goes_on_its_own_slot_only() {
         let ufr = Piece3x3::Corner(Corner::Ufr);
         let dbr = Piece3x3::Corner(Corner::Dbr);
@@ -427,6 +429,7 @@ mod tests {
     }
 
     #[test]
+    #[ntest::timeout(200)]
     fn a_set_is_a_subset_only_of_sets_marking_at_least_its_slots() {
         let ufr = Piece3x3::Corner(Corner::Ufr);
         let none: [Piece3x3; 0] = [];

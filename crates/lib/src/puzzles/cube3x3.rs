@@ -148,7 +148,7 @@ impl Cube3x3 {
     /// Errors when a whitespace separated &str outside of comments is not parseable
     /// as a move; the error names that &str and its line and position, both counted
     /// from 1, using the type [`ParseSequenceError`]
-    pub fn apply_moves(&self, moves: &str) -> Result<Self, ParseSequenceError> {
+    pub fn apply_notation(&self, moves: &str) -> Result<Self, ParseSequenceError> {
         Ok(self.apply(&moves.parse()?))
     }
 
@@ -156,9 +156,9 @@ impl Cube3x3 {
     ///
     /// # Errors
     ///
-    /// Same as [`Self::apply_moves`].
-    pub fn from_moves(m: &str) -> Result<Self, ParseSequenceError> {
-        Self::default().apply_moves(m)
+    /// Same as [`Self::apply_notation`].
+    pub fn from_notation(m: &str) -> Result<Self, ParseSequenceError> {
+        Self::default().apply_notation(m)
     }
 
     fn rotated_until_solved_centers(&self) -> Option<Self> {
@@ -253,11 +253,12 @@ impl Cube3x3 {
 )]
 mod tests {
 
-    use crate::{Piece, Pow, indexed::assert_round_trips, piece::index};
+    use crate::{Piece, indexed::assert_round_trips, ops::Pow, piece::index};
 
     use super::*;
 
     #[test]
+    #[ntest::timeout(200)]
     fn index_is_the_position_in_all_pieces() {
         assert_round_trips::<Piece3x3>();
         for (i, &piece) in Cube3x3::ALL_PIECES.iter().enumerate() {
@@ -308,6 +309,7 @@ mod tests {
     }
 
     #[test]
+    #[ntest::timeout(200)]
     fn single_swap_isnt_reachable() {
         assert!(
             !Cube3x3 {
@@ -326,10 +328,11 @@ mod tests {
     }
 
     #[test]
+    #[ntest::timeout(200)]
     fn mul_carries_orientation_along_with_the_piece() -> anyhow::Result<()> {
         // Pre-twist the piece at UFR, then apply R: that piece lands at UBR and
         // its twist is added to the twist R gives the UBR slot.
-        let r = Cube3x3::from_moves("R")?;
+        let r = Cube3x3::from_notation("R")?;
         let mut twisted = Cube3x3::default();
         twisted.corners.orientation[Corner::Ufr as usize] = Zn::new(1);
         let after = twisted * r;
@@ -340,14 +343,16 @@ mod tests {
     }
 
     #[test]
+    #[ntest::timeout(200)]
     fn multiplying_by_an_algorithm_applies_its_moves_in_order() -> anyhow::Result<()> {
         let alg: Algorithm<Cube3x3> = "R U R' F2".parse()?;
         let start = Cube3x3::scrambled_with_seed(0);
-        assert_eq!(start * alg, start * Cube3x3::from_moves("R U R' F2")?);
+        assert_eq!(start * alg, start * Cube3x3::from_notation("R U R' F2")?);
         Ok(())
     }
 
     #[test]
+    #[ntest::timeout(200)]
     fn u_perm_repeats_after_3_applications() {
         use Edge::{Uf, Ul, Ur};
         let u_perm = Cube3x3 {
@@ -358,29 +363,34 @@ mod tests {
     }
 
     #[test]
+    #[ntest::timeout(200)]
     fn default_is_reachable() {
         assert!(Cube3x3::default().is_reachable());
     }
 
     #[test]
+    #[ntest::timeout(200)]
     fn r_is_reachable() -> anyhow::Result<()> {
-        assert!(Cube3x3::from_moves("R")?.is_reachable());
+        assert!(Cube3x3::from_notation("R")?.is_reachable());
         Ok(())
     }
 
     #[test]
+    #[ntest::timeout(200)]
     fn m_is_reachable() -> anyhow::Result<()> {
-        assert!(Cube3x3::from_moves("M")?.is_reachable());
+        assert!(Cube3x3::from_notation("M")?.is_reachable());
         Ok(())
     }
 
     #[test]
+    #[ntest::timeout(200)]
     fn y_is_reachable() -> anyhow::Result<()> {
-        assert!(Cube3x3::from_moves("y")?.is_reachable());
+        assert!(Cube3x3::from_notation("y")?.is_reachable());
         Ok(())
     }
 
     #[test]
+    #[ntest::timeout(200)]
     fn hundred_random_states_are_reachable() {
         for seed in 0..100 {
             assert!(
@@ -392,6 +402,7 @@ mod tests {
 
     /// A random state is solved about once in 4.3 × 10¹⁹ draws.
     #[test]
+    #[ntest::timeout(200)]
     fn a_random_scramble_is_not_solved() {
         assert!(!Cube3x3::scrambled().is_solved());
     }
@@ -403,22 +414,22 @@ mod tests {
 
     #[test]
     fn y_rotated_solved_is_solved() -> anyhow::Result<()> {
-        let rotated_def = Cube3x3::from_moves("y")?;
+        let rotated_def = Cube3x3::from_notation("y")?;
         assert!(rotated_def.is_solved());
         Ok(())
     }
 
     #[test]
     fn rotated_solved_is_solved() -> anyhow::Result<()> {
-        let rotated_def = Cube3x3::from_moves("y z y z x2 z2")?;
+        let rotated_def = Cube3x3::from_notation("y z y z x2 z2")?;
         assert!(rotated_def.is_solved());
         Ok(())
     }
 
     #[test]
     fn all_axes_rotated_solved_is_solved_but_not_after_a_face_turn() -> anyhow::Result<()> {
-        assert!(Cube3x3::from_moves("x y2 z'")?.is_solved());
-        assert!(!Cube3x3::from_moves("x y2 z' R")?.is_solved());
+        assert!(Cube3x3::from_notation("x y2 z'")?.is_solved());
+        assert!(!Cube3x3::from_notation("x y2 z' R")?.is_solved());
         Ok(())
     }
 }

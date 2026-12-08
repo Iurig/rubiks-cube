@@ -10,7 +10,7 @@ use rayon::prelude::*;
 use rustc_hash::FxHashMap;
 
 use crate::{
-    AlgSet, Algorithm, BuildContext, BuildStepError, DynStep, Inv, Mask, PieceSet, Step, StepError,
+    AlgSet, Algorithm, BuildContext, BuildStepError, DynStep, Mask, PieceSet, Step, StepError,
     StepSolution,
     error::SearchStepError,
     methods::{
@@ -20,6 +20,7 @@ use crate::{
             search_step::memorization::{BfsMemo, Cost},
         },
     },
+    ops::Inv,
 };
 use crate::{Indexed, Puzzle};
 
@@ -512,7 +513,7 @@ mod tests {
                     .map(|_| moves[random.usize(..moves.len())])
                     .collect::<Vec<_>>()
                     .join(" ");
-                let start = Cube3x3::from_moves(&scramble).unwrap();
+                let start = Cube3x3::from_notation(&scramble).unwrap();
                 let step = SearchStep::builder("cost", costly_algs.clone())
                     .free_algs(free_algs.clone())
                     .goal(goal.clone())

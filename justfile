@@ -13,6 +13,7 @@ install:
     @echo 'dprint installed'
     @cargo binstall ruff -y || cargo install ruff
     @echo 'ruff installed'
+    @uv sync --all-extras --all-groups
 
 fmt:
     cargo +nightly-2026-11-16 fmt --all
@@ -21,7 +22,8 @@ fmt:
 
 doc:
     cargo doc -p rubiks-cube --no-deps --open
-    pdoc -t ./crates/twispy/pdoc-theme twispy
+    uv run pdoc -t ./crates/twispy/pdoc-theme -o target/pdoc twispy
+    open target/pdoc/twispy.html
 
 check:
     @pre-commit run --hook-stage manual --all-files

@@ -18,26 +18,26 @@ group multiplication. The move table is built on first use.
 ## Quick example
 
 ```rust
-use rubiks_cube::{Cube3x3, Inv, Pow, Puzzle};
+use rubiks_cube::{Cube3x3, ops::{Inv, Pow}, Puzzle};
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     // Apply a sequence to the solved cube, example is Sebastiano Tronto's 16 move FMC WR
-    let scramble = Cube3x3::from_moves("R' U' F D2 L2 F R2 U2 R2 B D2 L B2 D' B2 L' R' B D2 B U2 L U2 R' U' F")?;
-    let solution = Cube3x3::from_moves("D2 F' D2 U2 F' L2 D R2 D B2 F L2 R' F' D U'")?;
+    let scramble = Cube3x3::from_notation("R' U' F D2 L2 F R2 U2 R2 B D2 L B2 D' B2 L' R' B D2 B U2 L U2 R' U' F")?;
+    let solution = Cube3x3::from_notation("D2 F' D2 U2 F' L2 D R2 D B2 F L2 R' F' D U'")?;
 
     // Composition is multiplication: left operand first, then right
     assert!((scramble * solution).is_solved());
 
     // Inverses and powers
-    assert_eq!(Cube3x3::from_moves("R")?.inv(), Cube3x3::from_moves("R'")?);
-    assert!(Cube3x3::from_moves("R U R' U'")?.pow(6).is_solved());
+    assert_eq!(Cube3x3::from_notation("R")?.inv(), Cube3x3::from_notation("R'")?);
+    assert!(Cube3x3::from_notation("R U R' U'")?.pow(6).is_solved());
 
     // Chain moves onto an existing state
-    let cube = Cube3x3::IDENTITY.apply_moves("R U")?.apply_moves("R' U'")?;
-    assert_eq!(cube, Cube3x3::from_moves("R U R' U'")?);
+    let cube = Cube3x3::IDENTITY.apply_notation("R U")?.apply_notation("R' U'")?;
+    assert_eq!(cube, Cube3x3::from_notation("R U R' U'")?);
 
     // Unknown tokens are errors, not panics
-    assert!(Cube3x3::from_moves("R Q U").is_err());
+    assert!(Cube3x3::from_notation("R Q U").is_err());
     Ok(())
 }
 ```
@@ -48,7 +48,7 @@ Move strings use standard cube notation. Whitespace and newlines separate moves,
 `//` on a line is a comment, so you can paste annotated reconstructions directly:
 
 ```rust
-let solved = rubiks_cube::Cube3x3::from_moves("
+let solved = rubiks_cube::Cube3x3::from_notation("
     U' L2 D' B2 D R2 F2 D' B2 R2 D B' R F2 R D' B' F U2 R' U D   // scramble
     y2 F' M F' R U' R U' Fw z'                                  // FB
     U R U r M' U' R U2' R'                                      // SS
@@ -88,7 +88,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     assert!(cube.is_solved());
 
     // A printed solution is notation, so the scramble followed by it replays to solved.
-    let replayed = Cube3x3::from(&scramble).apply_moves(&solution.to_string())?;
+    let replayed = Cube3x3::from(&scramble).apply_notation(&solution.to_string())?;
     assert!(replayed.is_solved());
 
     // The same solve, one step per `next()`.
@@ -163,7 +163,7 @@ What works today:
   whole notation is exercised by CFOP and Roux reconstructions.
 - Move strings return `Result`: an unknown token is an `Err` naming it, never a panic.
 - `is_solved` is rotation-aware: it re-orients the cube by its centers before comparing with the
-  identity, so `Cube3x3::from_moves("x y2 z'")` reports solved.
+  identity, so `Cube3x3::from_notation("x y2 z'")` reports solved.
 - A cube state can be queried: `cube.corners().piece_at(Corner::Ubr)` says which piece sits in the
   UBR slot, and `orientation_at` reads its twist or flip. The handedness tests are written against
   these queries, from outside the crate.

@@ -88,7 +88,7 @@ mod tests {
             .goal(PieceSet::<Cube3x3>::from_pieces([Edge::Uf, Edge::Df]))
             .expect_solved(uf_solved)
             .build()?;
-        let scrambled = Cube3x3::from_moves("U")?;
+        let scrambled = Cube3x3::from_notation("U")?;
         let mut cube = scrambled;
 
         let result = step.solve(&mut cube);
@@ -147,7 +147,7 @@ mod tests {
             Arc::new(solve_uf) as Arc<DynStep<Cube3x3>>,
             Arc::new(later.clone()),
         ]);
-        let mut cube = Cube3x3::from_moves("U")?;
+        let mut cube = Cube3x3::from_notation("U")?;
 
         let first = method.solve_steps(&mut cube).next();
 
@@ -226,6 +226,7 @@ mod tests {
     }
 
     #[test]
+    #[ntest::timeout(200)]
     fn failed_to_start_returns_state() -> anyhow::Result<()> {
         let one_step_method = Technique::new(vec![Arc::new(
             SearchStep::builder("end", AlgSet::new())

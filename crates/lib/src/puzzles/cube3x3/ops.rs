@@ -1,6 +1,9 @@
 use std::ops::{Mul, MulAssign};
 
-use crate::{Algorithm, Cube3x3, Inv, MethodSolution, Move3x3, Pow};
+use crate::{
+    Algorithm, Cube3x3, MethodSolution, Move3x3,
+    ops::{Inv, Pow},
+};
 
 impl Mul for Cube3x3 {
     type Output = Self;

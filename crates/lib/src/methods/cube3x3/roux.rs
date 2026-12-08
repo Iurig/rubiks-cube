@@ -192,7 +192,7 @@ mod tests {
     use itertools::iproduct;
 
     use super::*;
-    use crate::{Cube3x3, Inv, methods::context::GLOBAL};
+    use crate::{Cube3x3, methods::context::GLOBAL, ops::Inv};
 
     #[test]
     #[cfg_attr(not(coverage), ntest::timeout(200))]
@@ -203,8 +203,8 @@ mod tests {
             .into_iter()
             .find(|s| s.name() == "CMLL")
             .unwrap();
-        let sune = Cube3x3::from_moves("R U R' U R U2 R'").unwrap();
-        for scramble in [Cube3x3::from_moves("U2").unwrap(), sune.inv()] {
+        let sune = Cube3x3::from_notation("R U R' U R U2 R'").unwrap();
+        for scramble in [Cube3x3::from_notation("U2").unwrap(), sune.inv()] {
             let mut cube = scramble;
             cmll.solve(&mut cube).unwrap();
             assert!(cmll.is_done(&cube), "not solved:\n{cube}");
@@ -250,7 +250,7 @@ mod tests {
             first_block: FirstBlock::SquarePair,
             ..Roux::default()
         };
-        let mut cube = Cube3x3::from_moves("F R U")?;
+        let mut cube = Cube3x3::from_notation("F R U")?;
 
         let solution = roux.solve(&mut cube)?;
 
@@ -276,7 +276,7 @@ mod tests {
             second_block: SecondBlock::SquarePair,
             ..Roux::default()
         };
-        let mut cube = Cube3x3::from_moves("R U R'")?;
+        let mut cube = Cube3x3::from_notation("R U R'")?;
 
         let solution = roux.solve(&mut cube)?;
 
@@ -316,7 +316,7 @@ mod tests {
     #[test]
     #[cfg_attr(not(coverage), ntest::timeout(200))]
     fn every_roux_step_is_done_on_a_solved_cube_and_not_on_a_scrambled_one() -> anyhow::Result<()> {
-        let scrambled = Cube3x3::from_moves("R U' F2 L D' B R2 U F' L2 D B' U2 R'")?;
+        let scrambled = Cube3x3::from_notation("R U' F2 L D' B R2 U F' L2 D B' U2 R'")?;
 
         for step in every_options().flat_map(|options| options.to_technique().steps) {
             assert!(

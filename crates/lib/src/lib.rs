@@ -15,46 +15,53 @@
 #![allow(clippy::multiple_crate_versions, reason = "caused by dependencies")]
 #![cfg_attr(coverage_nightly, feature(coverage_attribute))]
 
-//! A model of the 3×3×3 Rubik's Cube, and a solver that solves it the way a person would, one
-//! named step at a time.
+//! A library for modeling twisty puzzles and human solving methods.
 //!
-//! A cube state is a [`Cube3x3`]. Moves are cube states too, and `a * b` applies `a` and then
-//! `b`, in the same order as notation reads:
+//! Currently models a [`3x3x3 Rubiks Cube`](Cube3x3), as well as the human methods [`Roux`] and
+//! [`ZZ`], and the [`Kociemba`] method for scramble generation.
+//!
+//! Puzzles, algorithms, and moves can be composed using multiplication interchangeably.
 //!
 //! ```
-//! use rubiks_cube::{Cube3x3, Inv, Pow, Puzzle};
+//! use rubiks_cube::{
+//!     Algorithm, Cube3x3, Move3x3, Puzzle,
+//!     ops::{Inv, Pow},
+//! };
 //!
 //! # fn main() -> Result<(), Box<dyn std::error::Error>> {
-//! let scramble = Cube3x3::from_moves(
+//! let scramble = Cube3x3::from_notation(
 //!     "R' U' F D2 L2 F R2 U2 R2 B D2 L B2 D' B2 L' R' B D2 B U2 L U2 R' U' F",
 //! )?;
-//! let solution = Cube3x3::from_moves("D2 F' D2 U2 F' L2 D R2 D B2 F L2 R' F' D U'")?;
+//! let solution: Algorithm<Cube3x3> = "D2 F' D2 U2 F' L2 D R2 D B2 F L2 R' F' D U'".parse()?;
+//!
 //! assert!((scramble * solution).is_solved());
 //!
-//! assert_eq!(Cube3x3::from_moves("R")?.inv(), Cube3x3::from_moves("R'")?);
-//! assert!(Cube3x3::from_moves("R U R' U'")?.pow(6).is_solved());
+//! let R: Move3x3 = "R".parse()?;
+//! let R_prime: Move3x3 = "R'".parse()?;
+//! assert_eq!(R.inv(), R_prime);
+//!
+//! assert!(Cube3x3::from_notation("R U R' U'")?.pow(6).is_solved());
 //! # Ok(())
 //! # }
 //! ```
 //!
-//! Move strings use standard notation: the face turns `R L U D F B`, the slices `M E S`, the
-//! rotations `x y z`, and the wide moves `Rw` or `r`, each with no modifier, `'`, `2`, `2`, or
-//! `'2`. Whitespace separates moves, and `//` starts a comment that runs to the end of the line. A
-//! string that is not valid notation returns a [`ParseSequenceError`] naming the line and
-//! position of the bad move.
+//! Move [`&str`](std::str)s parse with traditional cube notation, supporting wide moves written as
+//! either `Rw` or `r`, as well as slices, rotations, and `2'` moves. It also supports ignoring
+//! comments starting with `//` through to the end of the line.
 //!
 //! # Solving
 //!
-//! A [`Method`], such as [`Roux`] or [`Kociemba`], turns its options into a [`Technique`]: an
-//! ordered list of [`Step`]s. Roux's builder methods, such as [`Roux::first_block`], choose
-//! between its step variants. Solving returns a [`MethodSolution`], which prints as notation with
-//! one line per step:
+//! A [`Method`], such as [`Roux`] or [`Kociemba`], represent a collection of specific ways of
+//! solving the puzzle. By setting a [`Method`]s options, you can create a [`Technique`], which is a
+//! specific sequence of steps, or solve directly using [`solve()`](Method::solve). You can also use
+//! [`Method::solve_steps`] returns a iterator that runs a method one step per iteration, for timing
+//! or progress reports.
 //!
 //! ```rust
 //! use rubiks_cube::{Cube3x3, Method, Puzzle, Roux};
 //!
 //! # fn main() -> Result<(), Box<dyn std::error::Error>> {
-//! let mut cube = Cube3x3::from_moves("D2 F2 R2 U L2 D R2 U' B2 L2 B L2 F' L D2 U R' B D2")?;
+//! let mut cube = Cube3x3::from_notation("D2 F2 R2 U L2 D R2 U' B2 L2 B L2 F' L D2 U R' B D2")?;
 //! let solution = Roux::default().solve(&mut cube)?;
 //! assert!(cube.is_solved());
 //! print!("{solution}");
@@ -71,27 +78,19 @@
 //! U2 M' U M' U2 M U2 M' U' M' U2 M'    // LSE
 //! ```
 //!
-//! To build other methods, combine [`SearchStep`]s, which search for a goal given as a
-//! [`PieceSet`], and [`Shortest`], which keeps the shortest of several alternatives. Any type that
-//! implements [`Step`] can join them. [`Method::solve_steps`] runs a method one step per
-//! iteration, for timing or progress reports.
-//!
 //! # Errors
 //!
-//! A solve that fails returns a [`SolveError`] naming the step it stopped at. Its
-//! [`kind`](SolveError::kind) says why: the step's requirements weren't met, the step reported a
-//! [`StepError`], or the step returned without meeting its goal. When the step reported one,
-//! [`inner`](SolveError::inner) returns the [`StepError`].
+//! A solve that fails returns a [`SolveError`], which can either come from a [`StepError`]
+//! (accessible by [`inner`](SolveError::inner)), or from an issue connecting steps: the step's
+//! requirements weren't met, or the step returned without meeting its goal.
 //!
-//! # Lower levels
-//!
-//! [`Cube3x3`] is built from three [`PieceConfiguration`]s (centers, corners, and edges), each a
-//! permutation of [`Piece`]s with an orientation per piece in [`zn::Zn`]. The [`Puzzle`] trait
-//! is what the solver needs from a puzzle, and [`Facelets`] shows a cube as a sticker net.
+//! A string that is not valid notation returns [`ParseSequenceError`], which includes the line and
+//! column of the erroing characters, as well as a [`ParseMoveError`], which contains the reason the
+//! move could not be parsed.
 mod error;
 pub mod indexed;
 pub mod methods;
-mod ops;
+pub mod ops;
 mod ordinal;
 pub mod permutation;
 mod piece;
@@ -123,7 +122,6 @@ pub use methods::{
     technique::Technique,
     technique::TechniqueBuilder,
 };
-pub use ops::{Inv, Pow};
 pub use piece::{Piece, PieceConfiguration};
 pub use puzzle_ops::PuzzleOps;
 pub use puzzles::cube3x3::{

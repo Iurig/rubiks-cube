@@ -6,7 +6,7 @@ use rubiks_cube::*;
 #[cfg_attr(not(coverage), ntest::timeout(5000))]
 fn full_solve_and_checking_bfs() -> anyhow::Result<()> {
     let scr = "U B' D L2 U B2 R2 D2 L2 D' U2 B2 R2 L U2 F' R' B L D'\n";
-    let mut scrambled = Cube3x3::from_moves(scr)?;
+    let mut scrambled = Cube3x3::from_notation(scr)?;
 
     assert_eq!(
         scrambled,
@@ -16,7 +16,7 @@ fn full_solve_and_checking_bfs() -> anyhow::Result<()> {
     let recon: String = Roux::default().solve(&mut scrambled)?.to_string();
 
     assert_eq!(
-        Cube3x3::from_moves(&(scr.to_string() + recon.as_str()))?,
+        Cube3x3::from_notation(&(scr.to_string() + recon.as_str()))?,
         Cube3x3::default(),
         "{recon}"
     );
@@ -78,7 +78,7 @@ fn every_roux_option_solves_on_multiple_seeds() -> anyhow::Result<()> {
                         .with_context(|| format!("{described}, scramble {i}"))?
                         .to_string();
                     assert!(
-                        scrambled.apply_moves(&recon)?.is_solved(),
+                        scrambled.apply_notation(&recon)?.is_solved(),
                         "{described} did not solve scramble {i}:\n{scrambled}\n{recon}"
                     );
                 }
@@ -129,7 +129,7 @@ fn manually_defined_roux_solves() -> anyhow::Result<()> {
 
 #[test]
 fn skips_work() -> anyhow::Result<()> {
-    let mut scrambled = Cube3x3::from_moves("U2")?;
+    let mut scrambled = Cube3x3::from_notation("U2")?;
     let recon = Roux::default().solve(&mut scrambled)?.to_string();
     assert!(scrambled.is_solved(), "{recon}");
     Ok(())
@@ -204,7 +204,7 @@ fn lse_solves_with_either_move_group_free() -> anyhow::Result<()> {
             let step = SearchStep::builder("LSE", AlgSet::from_static_parts(costly))
                 .free_algs(AlgSet::from_static_parts(free))
                 .build_in(&BuildContext::new())?;
-            let mut cube = Cube3x3::from_moves(scramble)?;
+            let mut cube = Cube3x3::from_notation(scramble)?;
             step.solve(&mut cube)
                 .with_context(|| format!("costly {costly}, free {free}, {scramble}"))?;
             assert!(
@@ -217,6 +217,7 @@ fn lse_solves_with_either_move_group_free() -> anyhow::Result<()> {
 }
 
 #[test]
+#[ntest::timeout(10_000)]
 fn fb_solves_with_any_split_of_free_moves() -> anyhow::Result<()> {
     for (costly, free) in [
         ("", "F U R L D B M r"),

@@ -1,22 +1,22 @@
-use rubiks_cube::*;
+use rubiks_cube::{ops::Inv, *};
 use std::error::Error;
 
 #[test]
 fn multiple_moves_break_down_correctly() -> anyhow::Result<()> {
     assert_eq!(
-        Cube3x3::from_moves("R U R' U'")?,
+        Cube3x3::from_notation("R U R' U'")?,
         Cube3x3::default()
-            .apply_moves("R")?
-            .apply_moves("U")?
-            .apply_moves("R'")?
-            .apply_moves("U'")?
+            .apply_notation("R")?
+            .apply_notation("U")?
+            .apply_notation("R'")?
+            .apply_notation("U'")?
     );
     Ok(())
 }
 
 #[test]
 fn bad_move_error_names_its_line_and_position() {
-    let e = Cube3x3::from_moves(
+    let e = Cube3x3::from_notation(
         "R U R'
     F U F'
     Mw' M",
@@ -67,7 +67,7 @@ fn incorrect_strings_return_error() {
         ),
     ];
     for (text, _cause, position) in cases {
-        let e = Cube3x3::from_moves(text).unwrap_err();
+        let e = Cube3x3::from_notation(text).unwrap_err();
         assert!(matches!(
             e.source().unwrap().downcast_ref::<ParseMoveError>(),
             Some(_cause),
@@ -79,19 +79,19 @@ fn incorrect_strings_return_error() {
 
 #[test]
 fn r_prime_is_inverse_of_r() -> anyhow::Result<()> {
-    let r = Cube3x3::from_moves("R")?;
-    let r_prime = Cube3x3::from_moves("R'")?;
+    let r = Cube3x3::from_notation("R")?;
+    let r_prime = Cube3x3::from_notation("R'")?;
     assert_eq!(r.inv(), r_prime);
     Ok(())
 }
 
 #[test]
 fn sequences_without_moves_leave_the_cube_unchanged() -> anyhow::Result<()> {
-    let cube = Cube3x3::from_moves("R U")?;
-    assert_eq!(cube.apply_moves("")?, cube);
-    assert_eq!(cube.apply_moves("// nothing here")?, cube);
+    let cube = Cube3x3::from_notation("R U")?;
+    assert_eq!(cube.apply_notation("")?, cube);
+    assert_eq!(cube.apply_notation("// nothing here")?, cube);
     assert_eq!(
-        Cube3x3::from_moves("\n  // only comments\n")?,
+        Cube3x3::from_notation("\n  // only comments\n")?,
         Cube3x3::default()
     );
     Ok(())

@@ -1,3 +1,8 @@
+//! The [`PuzzleOps`] trait, and other puzzle related operations.
+use std::ops::Mul;
+
+use crate::{Algorithm, Puzzle, StepSolution};
+
 /// A value with a multiplicative inverse.
 pub trait Inv: Sized {
     /// Inverts a state multiplicatively.
@@ -5,7 +10,7 @@ pub trait Inv: Sized {
     /// # Examples
     ///
     /// ```
-    /// use rubiks_cube::Inv;
+    /// use rubiks_cube::ops::Inv;
     /// #[derive(Clone, Debug, PartialEq)]
     /// enum GroupZ2 {
     ///     Zero,
@@ -42,7 +47,7 @@ pub trait Pow: std::ops::Mul<Self, Output = Self> + Clone {
     /// # Examples
     ///
     /// ```
-    /// use rubiks_cube::Pow;
+    /// use rubiks_cube::ops::Pow;
     ///
     /// #[derive(Clone, Debug, PartialEq)]
     /// struct TurnCount(u32);
@@ -74,6 +79,20 @@ pub trait Pow: std::ops::Mul<Self, Output = Self> + Clone {
     }
 }
 
+/// Marker trait for [`Puzzle`]s that extend their operations using
+/// [`#[derive(PuzzleOps)]`](puzzle_ops::PuzzleOps).
+///
+/// Automatically derived, don't implement manually.
+pub trait PuzzleOps:
+    Puzzle
+    + From<Algorithm<Self>>
+    + for<'a> From<&'a Algorithm<Self>>
+    + for<'a> Mul<&'a Self::Move>
+    + for<'a> Mul<&'a Algorithm<Self>>
+    + for<'a> Mul<&'a StepSolution<Self>>
+{
+}
+
 #[cfg(test)]
 #[expect(
     clippy::panic_in_result_fn,
@@ -103,6 +122,7 @@ mod tests {
     }
 
     #[test]
+    #[ntest::timeout(200)]
     fn algorithm_then_its_inverse_returns_to_the_start() -> anyhow::Result<()> {
         let alg: Algorithm<Cube3x3> = "R U R' U' R' F R2 U' R' U' R U R' F'".parse()?;
         for seed in 0..20 {
@@ -119,7 +139,7 @@ mod tests {
     #[test]
     fn clockwise_moves_have_order_exactly_4() -> anyhow::Result<()> {
         for m in &["R", "U", "D", "L", "F", "B", "E", "S", "M"] {
-            let cube = Cube3x3::from_moves(m)?;
+            let cube = Cube3x3::from_notation(m)?;
             for k in 1..4 {
                 assert!(!cube.pow(k).is_solved(), "{m}^{k} should not be solved");
             }
@@ -130,7 +150,7 @@ mod tests {
 
     #[test]
     fn pow_splits_an_odd_exponent_correctly() -> anyhow::Result<()> {
-        let r = Cube3x3::from_moves("R")?;
+        let r = Cube3x3::from_notation("R")?;
         assert_eq!(r.pow(5), r);
         Ok(())
     }

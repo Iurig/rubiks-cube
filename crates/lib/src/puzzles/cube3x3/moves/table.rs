@@ -6,7 +6,7 @@
 
 use std::sync::LazyLock;
 
-use crate::{Inv, Piece};
+use crate::{Piece, ops::Inv};
 
 #[allow(
     clippy::wildcard_imports,
