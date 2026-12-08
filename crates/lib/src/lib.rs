@@ -23,19 +23,23 @@
 //!
 //! ```
 //! use rubiks_cube::{
-//!     Cube3x3, Puzzle,
+//!     Algorithm, Cube3x3, Move3x3, Puzzle,
 //!     ops::{Inv, Pow},
 //! };
 //!
 //! # fn main() -> Result<(), Box<dyn std::error::Error>> {
-//! let scramble = Cube3x3::from_moves(
+//! let scramble = Cube3x3::from_notation(
 //!     "R' U' F D2 L2 F R2 U2 R2 B D2 L B2 D' B2 L' R' B D2 B U2 L U2 R' U' F",
 //! )?;
-//! let solution = Cube3x3::from_moves("D2 F' D2 U2 F' L2 D R2 D B2 F L2 R' F' D U'")?;
+//! let solution: Algorithm<Cube3x3> = "D2 F' D2 U2 F' L2 D R2 D B2 F L2 R' F' D U'".parse()?;
+//!
 //! assert!((scramble * solution).is_solved());
 //!
-//! assert_eq!(Cube3x3::from_moves("R")?.inv(), Cube3x3::from_moves("R'")?);
-//! assert!(Cube3x3::from_moves("R U R' U'")?.pow(6).is_solved());
+//! let R: Move3x3 = "R".parse()?;
+//! let R_prime: Move3x3 = "R'".parse()?;
+//! assert_eq!(R.inv(), R_prime);
+//!
+//! assert!(Cube3x3::from_notation("R U R' U'")?.pow(6).is_solved());
 //! # Ok(())
 //! # }
 //! ```
@@ -57,7 +61,7 @@
 //! use rubiks_cube::{Cube3x3, Method, Puzzle, Roux};
 //!
 //! # fn main() -> Result<(), Box<dyn std::error::Error>> {
-//! let mut cube = Cube3x3::from_moves("D2 F2 R2 U L2 D R2 U' B2 L2 B L2 F' L D2 U R' B D2")?;
+//! let mut cube = Cube3x3::from_notation("D2 F2 R2 U L2 D R2 U' B2 L2 B L2 F' L D2 U R' B D2")?;
 //! let solution = Roux::default().solve(&mut cube)?;
 //! assert!(cube.is_solved());
 //! print!("{solution}");

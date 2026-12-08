@@ -104,7 +104,7 @@ pub trait Method: Debug + Default {
     ///
     /// # fn main() -> Result<(), Box<dyn std::error::Error>> {
     /// let roux = Roux::default();
-    /// let mut cube = Cube3x3::from_moves("R U R' F' L2 D B'")?;
+    /// let mut cube = Cube3x3::from_notation("R U R' F' L2 D B'")?;
     /// for segment in roux.solve_steps(&mut cube) {
     ///     print!("{}", segment?);
     /// }

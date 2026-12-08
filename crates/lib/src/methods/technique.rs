@@ -18,7 +18,7 @@ use crate::{
 /// use rubiks_cube::{Cube3x3, Method, Puzzle, Roux};
 ///
 /// # fn main() -> Result<(), Box<dyn std::error::Error>> {
-/// let mut cube = Cube3x3::from_moves("R U R' F' L2 D B'")?;
+/// let mut cube = Cube3x3::from_notation("R U R' F' L2 D B'")?;
 /// let solution = Roux::default().solve(&mut cube)?;
 /// assert!(cube.is_solved());
 /// println!("{solution}");

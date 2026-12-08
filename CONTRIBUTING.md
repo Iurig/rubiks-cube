@@ -55,8 +55,9 @@ cargo doc --open
 
 The main entry points:
 
-- **`Cube3x3`** is a cube state. `from_moves` and `apply_moves` apply notation, `*` composes states,
-  and `corners()`, `edges()`, and `centers()` give the pieces for queries such as `piece_at`.
+- **`Cube3x3`** is a cube state. `from_notation` and `apply_notation` apply notation, `*` composes
+  states, and `corners()`, `edges()`, and `centers()` give the pieces for queries such as
+  `piece_at`.
 - **`Puzzle`** is the trait the solver works through. Import it to call `scramble` or
   `scramble_with_seed`.
 - **`Method`** is the trait of a solving method, such as **`Roux`** or **`Kociemba`**. It turns the

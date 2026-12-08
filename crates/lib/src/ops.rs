@@ -139,7 +139,7 @@ mod tests {
     #[test]
     fn clockwise_moves_have_order_exactly_4() -> anyhow::Result<()> {
         for m in &["R", "U", "D", "L", "F", "B", "E", "S", "M"] {
-            let cube = Cube3x3::from_moves(m)?;
+            let cube = Cube3x3::from_notation(m)?;
             for k in 1..4 {
                 assert!(!cube.pow(k).is_solved(), "{m}^{k} should not be solved");
             }
@@ -150,7 +150,7 @@ mod tests {
 
     #[test]
     fn pow_splits_an_odd_exponent_correctly() -> anyhow::Result<()> {
-        let r = Cube3x3::from_moves("R")?;
+        let r = Cube3x3::from_notation("R")?;
         assert_eq!(r.pow(5), r);
         Ok(())
     }

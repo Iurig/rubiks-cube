@@ -229,7 +229,7 @@ mod tests {
     #[cfg_attr(not(coverage), ntest::timeout(200))]
     fn memo_solution_undoes_one_move() {
         let (memo, goal) = r_u_memo(1);
-        let r = Cube3x3::from_moves("R").unwrap();
+        let r = Cube3x3::from_notation("R").unwrap();
         assert_eq!(
             memo.solution(&Mask::filter_by_piece(&r, &goal)),
             Some(&"R'".parse().unwrap())
@@ -240,7 +240,7 @@ mod tests {
     #[cfg_attr(not(coverage), ntest::timeout(200))]
     fn memo_solution_undoes_the_whole_path() {
         let (memo, goal) = r_u_memo(2);
-        let r_u = Cube3x3::from_moves("R U").unwrap();
+        let r_u = Cube3x3::from_notation("R U").unwrap();
         assert_eq!(
             memo.solution(&Mask::filter_by_piece(&r_u, &goal)),
             Some(&"U' R'".parse().unwrap())
@@ -254,7 +254,7 @@ mod tests {
         let allowed = AlgSet::from_moves("R' U'").unwrap();
         let mut memo = BfsMemo::new(goal.clone());
         memo.search_to(1, &allowed, &AlgSet::new());
-        let r_u = Cube3x3::from_moves("R U").unwrap();
+        let r_u = Cube3x3::from_notation("R U").unwrap();
         assert_eq!(
             memo.solution(&Mask::filter_by_piece(&r_u, &goal)),
             Some(&"U' R'".parse().unwrap())
@@ -269,7 +269,7 @@ mod tests {
         let allowed = AlgSet::from_str(sune).unwrap();
         let mut memo = BfsMemo::new(goal.clone());
         memo.search_to(0, &allowed, &AlgSet::new());
-        let before_sune = Cube3x3::from_moves(sune).unwrap().inv();
+        let before_sune = Cube3x3::from_notation(sune).unwrap().inv();
         assert_eq!(
             memo.solution(&Mask::filter_by_piece(&before_sune, &goal)),
             Some(&sune.parse().unwrap())
@@ -287,7 +287,7 @@ mod tests {
         let free = AlgSet::from_moves("U").unwrap();
         let mut memo = BfsMemo::new(goal.clone());
         memo.search_to(0, &allowed, &free);
-        let before_r_u = Cube3x3::from_moves("R U").unwrap().inv();
+        let before_r_u = Cube3x3::from_notation("R U").unwrap().inv();
         assert_eq!(
             memo.solution(&Mask::filter_by_piece(&before_r_u, &goal)),
             Some(&"R U".parse().unwrap())
@@ -300,7 +300,7 @@ mod tests {
     fn mask_ignores_orientation_of_other_pieces_in_a_goal_pieces_home_slot() {
         let fr = Piece3x3::Edge(Edge::Fr);
         let goal = PieceSet::<Cube3x3>::from_pieces([fr]);
-        let f = Cube3x3::from_moves("F").unwrap();
+        let f = Cube3x3::from_notation("F").unwrap();
         assert_ne!(f.piece_at(fr), fr);
         assert_eq!(Mask::filter_by_piece(&f, &goal).condition(fr).orient, None);
     }
@@ -313,7 +313,7 @@ mod tests {
         let free = AlgSet::from_moves("U'").unwrap();
         let mut memo = BfsMemo::new(goal.clone());
         memo.search_to(0, &allowed, &free);
-        let u = Cube3x3::from_moves("U").unwrap();
+        let u = Cube3x3::from_notation("U").unwrap();
         assert_eq!(
             memo.solution(&Mask::filter_by_piece(&u, &goal)),
             Some(&"U'".parse().unwrap())
@@ -360,7 +360,7 @@ mod tests {
                 PieceSet::<Cube3x3>::filter_by_piece(&cube, &fb_filter)
             );
         }
-        cube = cube.apply_moves("L").unwrap();
+        cube = cube.apply_notation("L").unwrap();
 
         assert_ne!(
             fb_filter,

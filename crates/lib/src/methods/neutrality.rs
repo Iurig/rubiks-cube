@@ -29,7 +29,7 @@ impl<P: Puzzle> Neutrality<P> {
             .collect()
     }
 
-    pub fn from_moves(moves: AlgTree<P>) -> Self {
+    pub fn from_notation(moves: AlgTree<P>) -> Self {
         Self {
             puzzles: moves
                 .into_iter()
