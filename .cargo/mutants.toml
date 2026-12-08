@@ -1,6 +1,7 @@
 # `tools/` only wraps other crates' binaries; there's no behaviour of ours to test.
 exclude_globs = ["tools/**", "crates/virtual-cube-timer/src/view/**"]
 exclude_re = [
+  'replace <impl Iterator for Steps<.a, P>>::size_hint -> \(usize, Option<usize>\) with',
   "impl Debug",
   "impl Display",
   "name",
