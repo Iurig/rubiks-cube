@@ -45,18 +45,17 @@
 //! # }
 //! ```
 //!
-//! Move strings use standard notation: the face turns `R L U D F B`, the slices `M E S`, the
-//! rotations `x y z`, and the wide moves `Rw` or `r`, each with no modifier, `'`, `2`, `2`, or
-//! `'2`. Whitespace separates moves, and `//` starts a comment that runs to the end of the line. A
-//! string that is not valid notation returns a [`ParseSequenceError`] naming the line and
-//! position of the bad move.
+//! Move [`&str`](std::str)s parse with traditional cube notation, supporting wide moves written as
+//! either `Rw` or `r`, as well as slices, rotations, and `2'` moves. It also supports ignoring
+//! comments starting with `//` through to the end of the line.
 //!
 //! # Solving
 //!
-//! A [`Method`], such as [`Roux`] or [`Kociemba`], turns its options into a [`Technique`]: an
-//! ordered list of [`Step`]s. Roux's builder methods, such as [`Roux::first_block`], choose
-//! between its step variants. Solving returns a [`MethodSolution`], which prints as notation with
-//! one line per step:
+//! A [`Method`], such as [`Roux`] or [`Kociemba`], represent a collection of specific ways of
+//! solving the puzzle. By setting a [`Method`]s options, you can create a [`Technique`], which is a
+//! specific sequence of steps, or solve directly using [`solve()`](Method::solve). You can also use
+//! [`Method::solve_steps`] returns a iterator that runs a method one step per iteration, for timing
+//! or progress reports.
 //!
 //! ```rust
 //! use rubiks_cube::{Cube3x3, Method, Puzzle, Roux};
@@ -79,23 +78,15 @@
 //! U2 M' U M' U2 M U2 M' U' M' U2 M'    // LSE
 //! ```
 //!
-//! To build other methods, combine [`SearchStep`]s, which search for a goal given as a
-//! [`PieceSet`], and [`Shortest`], which keeps the shortest of several alternatives. Any type that
-//! implements [`Step`] can join them. [`Method::solve_steps`] runs a method one step per
-//! iteration, for timing or progress reports.
-//!
 //! # Errors
 //!
-//! A solve that fails returns a [`SolveError`] naming the step it stopped at. Its
-//! [`kind`](SolveError::kind) says why: the step's requirements weren't met, the step reported a
-//! [`StepError`], or the step returned without meeting its goal. When the step reported one,
-//! [`inner`](SolveError::inner) returns the [`StepError`].
+//! A solve that fails returns a [`SolveError`], which can either come from a [`StepError`]
+//! (accessible by [`inner`](SolveError::inner)), or from an issue connecting steps: the step's
+//! requirements weren't met, or the step returned without meeting its goal.
 //!
-//! # Lower levels
-//!
-//! [`Cube3x3`] is built from three [`PieceConfiguration`]s (centers, corners, and edges), each a
-//! permutation of [`Piece`]s with an orientation per piece in [`zn::Zn`]. The [`Puzzle`] trait
-//! is what the solver needs from a puzzle, and [`Facelets`] shows a cube as a sticker net.
+//! A string that is not valid notation returns [`ParseSequenceError`], which includes the line and
+//! column of the erroing characters, as well as a [`ParseMoveError`], which contains the reason the
+//! move could not be parsed.
 mod error;
 pub mod indexed;
 pub mod methods;
