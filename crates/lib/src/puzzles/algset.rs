@@ -252,7 +252,7 @@ mod tests {
     }
 
     #[test]
-    fn from_notation_removes_duplicates() -> anyhow::Result<()> {
+    fn from_moves_removes_duplicates() -> anyhow::Result<()> {
         let expected: FxHashSet<Algorithm<Cube3x3>> = ["U", "U2", "U'"]
             .into_iter()
             .map(str::parse)
