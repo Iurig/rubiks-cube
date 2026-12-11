@@ -25,6 +25,7 @@ jobs:
           cache-directories: .bin
       - run: rustup toolchain install nightly-2026-11-16 --profile minimal --component rustfmt --no-self-update
       - run: cargo +nightly-2026-11-16 fmt -p rubiks-cube -- --check
+      - uses: taiki-e/install-action@cargo-hack
       - run: cargo hack clippy -p rubiks-cube --all-targets --feature-powerset --exclude-features sketch -- -D warnings
 
   test:

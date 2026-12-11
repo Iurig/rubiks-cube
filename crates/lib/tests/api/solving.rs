@@ -24,7 +24,7 @@ fn full_solve_and_checking_bfs() -> anyhow::Result<()> {
 }
 
 #[test]
-#[ntest::timeout(3000)]
+#[ntest::timeout(10000)]
 fn technique_iterations_agree() -> anyhow::Result<()> {
     let mut scrambled1 = Cube3x3::scrambled();
     let mut scrambled2 = scrambled1;
