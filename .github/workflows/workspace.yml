@@ -17,6 +17,7 @@ jobs:
       - run: rustup toolchain install nightly-2026-11-16 --profile minimal --component rustfmt --no-self-update
       - uses: cargo-bins/cargo-binstall@main
       - uses: lycheeverse/lychee-action@v2
+      - uses: taiki-e/install-action@cargo-hack
       - uses: pre-commit/action@v3.0.1
 
   commits:
