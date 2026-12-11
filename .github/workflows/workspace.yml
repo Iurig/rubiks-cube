@@ -18,7 +18,12 @@ jobs:
       - uses: cargo-bins/cargo-binstall@main
       - uses: lycheeverse/lychee-action@v2
       - uses: taiki-e/install-action@cargo-hack
-      - uses: pre-commit/action@v3.0.1
+      - run: echo "PY=$(python -VV | sha256sum | cut -d' ' -f1)" >> $GITHUB_ENV
+      - uses: actions/cache@v3
+        with:
+          path: ~/.cache/pre-commit
+          key: pre-commit|${{ env.PY }}|${{ hashFiles('.pre-commit-config.yaml') }}
+      - run: pre-commit --hook-stage --pre-commit --all-files
 
   commits:
     name: committed
