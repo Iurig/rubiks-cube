@@ -101,7 +101,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 ```
 
 A printed solution has one line per step: the moves, then `//` and the step's name. One run of
-[examples/main.rs](crates/rubiks-cube/examples/main.rs) printed this for the scramble above:
+[examples/main.rs](./examples/main.rs) printed this for the scramble above:
 
 ```text
 U' F' B2 D R2 B D2    // FB
@@ -147,7 +147,7 @@ dbg!(Cube3x3::default().colored());
 
 ## Contributing
 
-You can find more information about contributing in [CONTRIBUTING.md](CONTRIBUTING.md).
+You can find more information about contributing in [CONTRIBUTING.md](../../CONTRIBUTING.md).
 
 ## Current state
 
@@ -193,4 +193,4 @@ What works today:
 
 ## License
 
-This project is licensed under the MIT License. See [LICENSE](./LICENSE) for the full text.
+This project is licensed under the MIT License. See [LICENSE](./../../LICENSE) for the full text.

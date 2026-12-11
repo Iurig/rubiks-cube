@@ -24,6 +24,7 @@ fn full_solve_and_checking_bfs() -> anyhow::Result<()> {
 }
 
 #[test]
+#[ntest::timeout(3000)]
 fn technique_iterations_agree() -> anyhow::Result<()> {
     let mut scrambled1 = Cube3x3::scrambled();
     let mut scrambled2 = scrambled1;
@@ -192,6 +193,7 @@ fn a_goal_mixing_named_and_orientation_only_slots_is_met() -> anyhow::Result<()>
 }
 
 #[test]
+#[ntest::timeout(3000)]
 fn lse_solves_with_either_move_group_free() -> anyhow::Result<()> {
     let scrambles = [
         "M U M' U2 M2 U' M",

@@ -60,6 +60,12 @@ repos:
         types_or: [rust, toml]
         pass_filenames: false
         stages: [manual]
+      - id: links
+        name: link checking
+        language: system
+        entry: lychee .
+        pass_filenames: false
+        stages: [pre-commit, manual]
       - id: ruff-check
         name: ruff check (as CI, once CI runs it)
         language: system
