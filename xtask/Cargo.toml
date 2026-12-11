@@ -1,19 +1,15 @@
 [package]
-name = "cargo-bin"
+name = "xtask"
 version = "0.1.0"
-
 edition.workspace = true
 license.workspace = true
 publish = false
 readme.workspace = true
 repository.workspace = true
+rust-version.workspace = true
 
 [dependencies]
-cargo-run-bin = { version = "1.7.5", features = ["cli"] }
-
-[[bin]]
-doc = false
-name = "cargo-bin"
-path = "src/main.rs"
+clap = { version = "4.6.10", features = ["derive"] }
 
 [lints]
+workspace = true
