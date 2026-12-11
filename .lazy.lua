@@ -10,7 +10,7 @@ return {
 		formatters = {
 			dprint = {
 				command = "cargo",
-				preapend_args = { "bin", "dprint" },
+				prepend_args = { "bin", "dprint" },
 			},
 		},
 	},
