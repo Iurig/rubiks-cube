@@ -9,8 +9,7 @@ return {
 		},
 		formatters = {
 			dprint = {
-				command = "cargo",
-				preapend_args = { "bin", "dprint" },
+				command = "dprint",
 			},
 		},
 	},

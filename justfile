@@ -4,7 +4,7 @@ test:
     cargo test
 
 install:
-    @cargo binstall uv || cargo install uv
+    @cargo binstall uv -y || cargo install uv
     @uv tool install pre-commit
     pre-commit install
     @rustup toolchain install nightly-2026-11-16 -c rustfmt -c clippy
@@ -14,6 +14,7 @@ install:
     @cargo binstall ruff -y || cargo install ruff
     @echo 'ruff installed'
     @uv sync --all-extras --all-groups
+    @cargo binstall lychee -y || cargo install lychee
 
 fmt:
     cargo +nightly-2026-11-16 fmt --all

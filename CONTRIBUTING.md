@@ -163,37 +163,37 @@ Requires a Rust toolchain.
 To install all tools, run:
 
 ```bash
-cargo install just
-just install
+cargo xtask install
 ```
 
 Which installs:
 
 - rust stable toolchain: 1.100 or newer is needed for the project itself.
+- rust nightly-2026-11-16 toolchain: for formatting Rust.
 - uv: for managing the Python library.
 - pre-commit: for pre-commit hooks, as well as running CI checks.
-- rust nightly-2026-11-16 toolchain: for formatting Rust.
 - ruff: for formatting and linting Python.
 - dprint: for formatting other file types.
 - clippy: for linting Rust.
 
-For seeing other commands available on `just`, run bare `just`, or run:
+We use `cargo xtask` for running the common commands you need for development. For seeing other
+commands available on it, run bare `cargo xtask`, or run:
 
 ```bash
-just --list
+cargo xtask --help
 ```
 
-Before making a PR, it is recommended you run:
+Before making a PR, it is recommended you do one pass of all our checks with:
 
 ```bash
-just check
+cargo xtask check
 ```
 
 ### Formatting
 
 - Automatic (Recommended):
 
-Formatting uses the tools installed [above](##building-and-testing). Formatting on save is
+Formatting uses the tools installed [above](#building-and-testing). Formatting on save is
 automatically configured for `Zed`, `VS Code`, and `NeoVim`.
 
 - Manual:

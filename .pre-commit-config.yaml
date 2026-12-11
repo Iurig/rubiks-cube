@@ -35,7 +35,7 @@ repos:
       - id: dprint
         name: dprint
         language: system
-        entry: cargo bin dprint check
+        entry: dprint check
         types_or: [markdown, toml, json, yaml]
         pass_filenames: false
         stages: [pre-commit, manual]
@@ -49,7 +49,7 @@ repos:
       - id: clippy
         name: clippy per feature set (as CI)
         language: system
-        entry: cargo bin cargo-hack clippy -p rubiks-cube --all-targets --feature-powerset --exclude-features sketch -- -D warnings
+        entry: cargo hack clippy -p rubiks-cube --all-targets --feature-powerset --exclude-features sketch -- -D warnings
         types_or: [rust, toml]
         pass_filenames: false
         stages: [manual]
@@ -60,6 +60,12 @@ repos:
         types_or: [rust, toml]
         pass_filenames: false
         stages: [manual]
+      - id: links
+        name: link checking
+        language: system
+        entry: lychee .
+        pass_filenames: false
+        stages: [pre-commit, manual]
       - id: ruff-check
         name: ruff check (as CI, once CI runs it)
         language: system

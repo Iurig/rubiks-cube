@@ -5,7 +5,7 @@ members = [
   "crates/puzzle-ops",
   "crates/twispy",
   "crates/virtual-cube-timer",
-  "tools/cargo-bin",
+  "xtask",
 ]
 resolver = "3"
 
@@ -15,10 +15,6 @@ license = "MIT"
 readme = "README.md"
 repository = "https://github.com/Iurig/rubiks-cube"
 rust-version = "1.100"
-
-[workspace.metadata.bin]
-cargo-hack = { version = "0.6.47", locked = true }
-dprint = { version = "0.64.3", locked = true }
 
 [workspace.lints.clippy]
 allow_attributes_without_reason = "warn"
