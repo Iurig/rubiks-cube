@@ -25,7 +25,7 @@ jobs:
           cache-directories: .bin
       - run: rustup toolchain install nightly-2026-11-16 --profile minimal --component rustfmt --no-self-update
       - run: cargo +nightly-2026-11-16 fmt -p rubiks-cube -- --check
-      - run: cargo bin cargo-hack clippy -p rubiks-cube --all-targets --feature-powerset --exclude-features sketch -- -D warnings
+      - run: cargo hack clippy -p rubiks-cube --all-targets --feature-powerset --exclude-features sketch -- -D warnings
 
   test:
     name: test (${{ matrix.os }})
