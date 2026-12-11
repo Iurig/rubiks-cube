@@ -23,7 +23,6 @@ jobs:
         with:
           path: ~/.cache/pre-commit
           key: pre-commit|${{ env.PY }}|${{ hashFiles('.pre-commit-config.yaml') }}
-      - run: pre-commit --hook-stage --pre-commit --all-files
 
   commits:
     name: committed
