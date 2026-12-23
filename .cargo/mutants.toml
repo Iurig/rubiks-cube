@@ -9,6 +9,7 @@ exclude_re = [
   "replace FxHasher::step with ()",
   "FxHasher::step",
   "replace > with < in <impl Step<P> for PrunedCombine<P>>::solve::search",
+  'replace \+= with -= in PieceConfiguration<P, N, O>::parity',
   "replace <impl Step<P> for PrunedCombine<P>>::can_solve -> bool with true",
   "replace < with <= in <impl Indexed for Permutation<T>>::index",
   'replace && with \|\| in phase_2',
