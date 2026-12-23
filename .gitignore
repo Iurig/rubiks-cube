@@ -6,6 +6,6 @@
 __pycache__/
 .pytest_cache/
 /.bin
-**/mutants.out*/*
+/mutants.out*/*
 *.profraw
 .DS_store
